@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<base target="_top">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوابة متطلبات المراجعة | Audit Requirements Portal</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--p:#0284c7;--p2:#0ea5e9;--pd:#075985;--pl:#e0f2fe;--bg:#f2f8fc;--card:#fff;--line:#dbe7f0;--ink:#13293d;--mu:#64748b;
+--acc:#16a34a;--accb:#dcfce7;--sub:#d97706;--subb:#fef3c7;--ret:#dc2626;--retb:#fee2e2;--req:#0369a1;--reqb:#e0f2fe;--na:#64748b;--nab:#f1f5f9;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Segoe UI",Tahoma,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.hide{display:none!important}
+/* top */
+.top{background:linear-gradient(110deg,#075985,#0284c7 55%,#38bdf8);color:#fff;position:sticky;top:0;z-index:40;box-shadow:0 3px 14px rgba(2,132,199,.25)}
+.top .in{max-width:1380px;margin:auto;padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:22px;border:1px solid rgba(255,255,255,.3)}
+.ttl b{display:block;font-size:16px}.ttl small{opacity:.85;font-size:12px}
+.role{background:#fff;color:var(--pd);border-radius:20px;padding:3px 11px;font-size:12px;font-weight:700}
+.sp{flex:1}
+.tb{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:7px 12px;cursor:pointer;white-space:nowrap;font-size:13px}
+.tb:hover{background:rgba(255,255,255,.25)}.tb.w{background:#fff;color:var(--pd);font-weight:700;border-color:#fff}
+.tabs{max-width:1380px;margin:auto;padding:0 18px;display:flex;gap:4px;overflow:auto}
+.tab{padding:9px 16px;border:0;background:none;color:#e0f2fe;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-weight:600}
+.tab.on{color:#fff;border-bottom-color:#fff}
+.badge{display:inline-block;min-width:18px;padding:0 5px;border-radius:10px;background:#ef4444;color:#fff;font-size:11px;text-align:center;line-height:18px;margin-inline-start:5px}
+.wrap{max-width:1380px;margin:auto;padding:18px}
+.banner{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 3px rgba(15,60,100,.05)}
+.pad{padding:16px}
+h2.sec{font-size:16px;color:var(--pd);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.grid{display:grid;gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-bottom:14px}
+@media(max-width:1150px){.kpis{grid-template-columns:repeat(4,1fr)}}@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{padding:13px 14px;cursor:pointer;position:relative;overflow:hidden;transition:.15s}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(2,132,199,.12)}
+.kpi::after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--c)}
+.kpi .l{font-size:12px;color:var(--mu)}.kpi .v{font-size:27px;font-weight:800;color:var(--c);line-height:1.25}.kpi .s{font-size:11.5px;color:var(--mu)}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}@media(max-width:1000px){.two{grid-template-columns:1fr}}
+.bar{display:grid;grid-template-columns:190px 1fr 46px;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px}
+.bar:hover{background:var(--pl)}
+.trk{height:10px;background:#eef3f7;border-radius:8px;overflow:hidden;display:flex}.trk i{height:100%}
+.feed .it,.inbox .it{display:flex;gap:10px;padding:9px 6px;border-bottom:1px solid #eef3f7;cursor:pointer;align-items:flex-start}
+.feed .it:hover,.inbox .it:hover{background:#f7fbfe}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;flex:none;font-weight:700}
+.av.aud{background:var(--pl);color:var(--pd)}.av.cli{background:#fef3c7;color:#92400e}
+.mu{color:var(--mu)}.sm{font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.st-req{background:var(--reqb);color:var(--req)}.st-sub{background:var(--subb);color:var(--sub)}.st-ret{background:var(--retb);color:var(--ret)}.st-acc{background:var(--accb);color:var(--acc)}.st-na{background:var(--nab);color:var(--na)}
+.code{font-family:Consolas,monospace;font-size:12px;background:#f1f5f9;border-radius:6px;padding:1px 7px;color:#334155;white-space:nowrap}
+.hi{color:#dc2626;font-weight:700;font-size:11px}
+/* toolbar */
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;margin-bottom:14px}
+.tools input[type=search]{flex:1;min-width:200px}
+.inp,.tools input,.tools select,.fld input,.fld select,.fld textarea{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fbfdff;width:100%}
+.tools select,.tools input{width:auto}
+.inp:focus,input:focus,select:focus,textarea:focus{outline:2px solid #bae6fd;border-color:#7dd3fc}
+.fchip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;cursor:pointer;font-size:12.5px}
+.fchip.on{background:var(--p);border-color:var(--p);color:#fff}
+.btn{border:0;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:var(--p);color:#fff}.btn.p:hover{background:var(--pd)}
+.btn.g{background:var(--acc);color:#fff}.btn.r{background:var(--ret);color:#fff}
+.btn.s{background:var(--pl);color:var(--pd)}.btn.s:hover{background:#bae6fd}
+.btn.o{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* list */
+.area{margin-bottom:12px;overflow:hidden}
+.ah{display:flex;align-items:center;gap:10px;padding:11px 14px;background:#f7fbfe;border-bottom:1px solid var(--line);cursor:pointer;flex-wrap:wrap}
+.ah h3{margin:0;font-size:14.5px;color:var(--pd);flex:1}
+.ah .trk{width:120px}
+.area.closed .rows{display:none}
+.row{display:grid;grid-template-columns:86px 1fr 150px 105px 70px;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid #f0f5f9;cursor:pointer}
+.row:hover{background:#f7fbfe}.row:last-child{border-bottom:0}
+@media(max-width:800px){.row{grid-template-columns:70px 1fr;}.row .c3,.row .c4,.row .c5{grid-column:2}}
+.row .t{font-size:13.5px}.row .meta{display:flex;gap:8px;justify-content:flex-end;font-size:12px;color:var(--mu)}
+.due{font-size:12px}.due.late{color:var(--ret);font-weight:700}
+.tplmark{font-size:11px;color:var(--p);font-weight:700}
+.empty{padding:30px;text-align:center;color:var(--mu)}
+/* drawer */
+.ov{position:fixed;inset:0;background:rgba(7,89,133,.28);z-index:60;display:none}.ov.show{display:block}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(640px,100vw);background:#fff;z-index:61;box-shadow:-10px 0 40px rgba(0,0,0,.15);display:flex;flex-direction:column;transform:translateX(110%);transition:.25s}
+[dir=rtl] .drawer{transform:translateX(-110%)}
+.drawer.show{transform:none!important}
+.dh{padding:16px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#f0f9ff,#fff)}
+.dh .x{float:inline-end;border:0;background:none;font-size:22px;cursor:pointer;color:var(--mu)}
+.dh h3{margin:6px 0 6px;font-size:16px;line-height:1.5}
+.db{flex:1;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.blk{border:1px solid var(--line);border-radius:12px;padding:12px}
+.blk h4{margin:0 0 8px;font-size:13px;color:var(--pd)}
+.tplbox{background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border-color:#bae6fd}
+.file{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:9px;border:1px solid #eef3f7;margin-bottom:6px;font-size:13px}
+.file .n{flex:1;word-break:break-all}.file .ic{font-size:18px}
+.lnk{border:0;background:none;color:var(--p);cursor:pointer;font-weight:700;padding:2px 4px}.lnk.d{color:var(--ret)}
+.drop{border:2px dashed #93c5fd;border-radius:12px;padding:16px;text-align:center;color:var(--pd);cursor:pointer;background:#f8fbff;font-size:13px}
+.drop.dg{background:#e0f2fe}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto;padding:4px}
+.msg{max-width:85%;padding:8px 11px;border-radius:12px;font-size:13px;white-space:pre-wrap;word-break:break-word}
+.msg .w{font-size:11px;color:var(--mu);margin-bottom:2px;font-weight:700}
+.msg.me{align-self:flex-start;background:var(--pl)}.msg.th{align-self:flex-end;background:#f1f5f9}
+.msg.sys{align-self:center;background:#fff;border:1px dashed var(--line);font-size:12px;max-width:95%;text-align:center}
+.msg.sys.acc{border-color:#86efac;color:#166534;background:#f0fdf4}.msg.sys.ret{border-color:#fca5a5;color:#991b1b;background:#fef2f2}.msg.sys.sub{border-color:#fcd34d;color:#92400e;background:#fffbeb}
+.cbox{display:flex;gap:8px;margin-top:8px}.cbox textarea{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px;resize:none;min-height:42px}
+.df{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;background:#fbfdff}
+/* setup */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.fld label{display:block;font-size:12px;color:var(--mu);margin-bottom:4px;font-weight:600}
+.lib .lr{display:grid;grid-template-columns:28px 80px 1fr 110px 140px 30px;gap:8px;align-items:center;padding:6px 8px;border-bottom:1px solid #f0f5f9;font-size:13px}
+.lib .lr.off{opacity:.45}
+.lib select,.lib input[type=date]{border:1px solid var(--line);border-radius:7px;padding:4px 6px;font-size:12px;background:#fff;width:100%}
+/* client hero */
+.hero{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;padding:20px;margin-bottom:14px;background:linear-gradient(135deg,#fff,#f0f9ff)}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+.ring{width:118px;height:118px}
+.hero h1{margin:0 0 4px;font-size:21px;color:var(--pd)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px}
+.big{font-size:15px;padding:12px 18px}
+.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.tcard{padding:14px;display:flex;flex-direction:column;gap:8px}
+.tcard .ico{font-size:28px}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(7,89,133,.35);display:none;align-items:center;justify-content:center;z-index:90;padding:14px}
+.modal.show{display:flex}
+.mbox{background:#fff;border-radius:16px;padding:20px;width:min(520px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25);max-height:90vh;overflow:auto}
+.mbox h3{margin:0 0 10px;color:var(--pd)}
+.mbox textarea,.mbox input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px;margin:6px 0}
+.mrow{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+.err{color:var(--ret);font-size:12px;min-height:16px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(40px);background:var(--pd);color:#fff;padding:11px 18px;border-radius:12px;opacity:0;transition:.25s;z-index:99;max-width:92vw;text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.foot{text-align:center;padding:16px 0 30px;color:var(--mu);font-size:12px}
+.credit{font-weight:800;color:var(--pd);font-size:13px;user-select:none;-webkit-user-select:none}
+.lockb{border:0;background:none;cursor:pointer;opacity:.55}.lockb:hover{opacity:1}
+.foot .alink{border:0;background:none;color:var(--mu);cursor:pointer;text-decoration:underline;font-size:12px}
+.wiz{max-width:760px;margin:30px auto}
+</style>
+<style>
+.login{max-width:420px;margin:60px auto;padding:26px;text-align:center}
+.login .lg{font-size:44px}
+.login input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;margin:8px 0;font-size:15px;text-align:center}
+.engs{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.eng{padding:16px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:8px}
+.eng:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(2,132,199,.14)}
+.eng h3{margin:0;color:var(--pd);font-size:16px}
+.eng .meta{display:flex;gap:6px;flex-wrap:wrap}
+.newe{border:2px dashed #93c5fd;background:#f8fbff;display:grid;place-items:center;color:var(--pd);font-weight:800;min-height:150px}
+.live{font-size:11.5px;background:rgba(255,255,255,.16);border-radius:20px;padding:3px 10px;white-space:nowrap}
+.live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;margin-inline-end:5px;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.live.off i{background:#fca5a5;box-shadow:none}
+.linkbox{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.linkbox input{flex:1;min-width:240px;direction:ltr;text-align:left;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#f8fbff;font-family:Consolas,monospace;font-size:12.5px}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid #bae6fd;border-top-color:var(--p);border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+.busy{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#38bdf8,transparent);background-size:200% 100%;animation:bz 1s linear infinite;z-index:100;display:none}
+.busy.on{display:block}@keyframes bz{to{background-position:-200% 0}}
+.tplrow{display:flex;align-items:center;gap:10px;padding:9px;border-bottom:1px solid #eef3f7}
+.tplrow .n{flex:1}
+.toggle{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="busy" id="busy"></div>
+<header class="top">
+  <div class="in">
+    <div class="logo">🗂️</div>
+    <div class="ttl"><b id="hT"></b><small id="hS"></small></div>
+    <span class="role hide" id="hRole"></span>
+    <span class="live hide" id="live"><i></i><span></span></span>
+    <div class="sp"></div>
+    <div id="hAct" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    <button class="tb w" id="bLang"></button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<main class="wrap" id="main"><div class="empty"><span class="spin"></span></div></main>
+<div class="foot" id="foot"><span id="credit" class="credit"></span> <button class="lockb" id="bLock" title="🔒">🔒</button></div>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer"></aside>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fUp" multiple class="hide">
+<input type="file" id="fTpl" accept=".docx" multiple class="hide">
+
+<script>
+"use strict";
+var API_URL = "https://script.google.com/macros/s/AKfycbwAYxcEke02inMN8ZS3NamLJtFX5RHAOx15sHu2tvF78Udu_eN0QsE30kNUTSkHWEuPIw/exec";
+var BOOT = { c: new URLSearchParams(location.search).get("c") || "", url: location.origin + location.pathname };
+window.google = { script: { get run() { let s = () => {}, f = () => {}; const p = new Proxy({}, { get: (t, k) => k === "withSuccessHandler" ? (h => { s = h; return p }) : k === "withFailureHandler" ? (h => { f = h; return p }) : ((...a) => fetch(API_URL, { method: "POST", body: JSON.stringify({ fn: k, args: a }), credentials: "omit", redirect: "follow" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text() }).then(s, f)) }); return p } } };
+/* ================= TEXT ================= */
+const I={
+ar:{app:"بوابة متطلبات المراجعة",appS:"تبادل المتطلبات والمستندات بين فريق المراجعة والعميل",aud:"وضع المراجع",cli:"بوابة العميل",lang:"English",
+ tOv:"لوحة المتابعة",tReq:"المتطلبات",tChat:"المحادثة العامة",tTpl:"النماذج",tSet:"الإعداد",tHome:"الرئيسية",tTodo:"المطلوب منكم",tRev:"قيد المراجعة",tDone:"المقبول",
+ issue:"📤 إصدار ملف للعميل",imp:"📥 استيراد رد العميل",xls:"📊 تصدير Excel",zip:"🗜 تنزيل المرفقات",saveM:"💾 حفظ الملف الرئيسي",saveR:"💾 حفظ وتجهيز الرد",
+ req:"مطلوب",sub:"بانتظار المراجعة",ret:"مُعاد للاستكمال",acc:"مقبول",na:"لا ينطبق",
+ total:"إجمالي المتطلبات",out:"لم يُرسل بعد",late:"متأخر",poc:"نسبة الإنجاز",items:"بند",
+ byArea:"الإنجاز حسب المجال",inbox:"بانتظار مراجعتك",feed:"آخر النشاط",nothing:"لا يوجد شيء هنا حالياً",
+ search:"بحث بالكود أو الاسم...",all:"الكل",allAreas:"كل المجالات",onlyLate:"المتأخر فقط",
+ due:"تاريخ الاستحقاق",prio:"الأولوية",high:"عالية",normal:"عادية",tpl:"نموذج مرفق",files:"المرفقات",
+ tplH:"النموذج الخاص بهذا البند",tplHint:"نزّل النموذج، جهّزه على ورق الشركة الرسمي ووقّعه، ثم ارفعه هنا.",dl:"تنزيل",
+ attH:"المستندات المرفوعة",noFiles:"لم يتم رفع مستندات بعد",drop:"📎 اسحب الملفات هنا أو اضغط للاختيار",byAud:"من المراجع",byCli:"من العميل",
+ chatH:"المحادثة حول هذا البند",typeMsg:"اكتب رسالة...",send:"إرسال",
+ submit:"✓ إرسال للمراجعة",naBtn:"لا ينطبق علينا",accept:"✓ قبول",ret_:"↩ إرجاع للعميل",reopen:"إعادة فتح",markNa:"اعتبار لا ينطبق",
+ needFile:"ارفع مستنداً أو اكتب توضيحاً في المحادثة قبل الإرسال",
+ retQ:"سبب الإرجاع (سيظهر للعميل)",naQ:"وضّح سبب عدم الانطباق",cancel:"إلغاء",ok:"تأكيد",
+ sysSub:"أرسل العميل البند للمراجعة",sysNa:"طلب العميل اعتبار البند لا ينطبق",sysAcc:"تم قبول البند ✓",sysRet:"أُعيد البند للاستكمال",sysReo:"أُعيد فتح البند",sysNaA:"اعتُبر البند لا ينطبق",sysIssue:"أصدر المراجع نسخة جديدة من البوابة",
+ general:"عام",you:"أنت",auditor:"فريق المراجعة",client:"العميل",
+ hello:"مرحباً بكم",heroT:"يرجى رفع المستندات المطلوبة أدناه قبل",daysLeft:"يوم متبقٍ",overdue:"متأخر",
+ how1:"① افتح البند وارفع المستند",how2:"② اضغط «إرسال للمراجعة»",how3:"③ احفظ الرد وأرسله لنا",
+ startTodo:"ابدأ بالمطلوب منكم",tplLib:"نماذج الشركة الجاهزة",tplFor:"خاص بالبند",
+ setEng:"بيانات الارتباط",cName:"اسم العميل",fy:"نهاية السنة المالية",dueAll:"آخر موعد للتسليم",cContact:"اسم مسؤول العميل",cEmail:"بريد العميل",
+ team:"فريق المراجعة (المُرسِل)",aEmail:"بريد فريق المراجعة (لاستلام الردود)",firm:"اسم المكتب",pin:"رمز دخول المراجع",pinNew:"رمز جديد (اتركه فارغاً لعدم التغيير)",
+ setLib:"قائمة المتطلبات لهذا العميل",setLibH:"فعّل البنود المطلوبة فقط، وعدّل الأولوية والتاريخ عند الحاجة. البنود غير المفعلة لا تظهر للعميل.",
+ addItem:"➕ إضافة بند خاص",area:"المجال",textAr:"النص بالعربي",textEn:"النص بالإنجليزي",noTpl:"بدون نموذج",add:"إضافة",
+ wizT:"إعداد بوابة جديدة",wizS:"خطوة واحدة وتكون البوابة جاهزة للإرسال للعميل",start:"إنشاء البوابة",
+ pinAsk:"أدخل رمز دخول المراجع",pinBad:"الرمز غير صحيح",pinReq:"اختر رمز دخول (4 أحرف على الأقل)",audLogin:"🔐 دخول فريق المراجعة",audOut:"خروج من وضع المراجع",
+ issuedT:"تم تجهيز ملف العميل",issuedB:"تم تنزيل ملف البوابة. أرفقه في رسالة للعميل (بريد/واتساب/OneDrive). يفتحه العميل بالمتصفح بدون إنترنت.",mailOpen:"✉ فتح رسالة بريد جاهزة",
+ replyT:"تم حفظ ردكم",replyB:"تم تنزيل ملف الرد. أرفقه في رسالة بريد إلى فريق المراجعة. يمكنكم متابعة العمل على نفس الملف لاحقاً.",
+ impOk:"تم استيراد رد العميل",impNew:"ملفات جديدة",impMsg:"رسائل جديدة",impSub:"بنود بانتظار المراجعة",impBad:"الملف لا يحتوي على بيانات بوابة صالحة",impOther:"هذا الملف يخص ارتباطاً مختلفاً. هل تريد المتابعة؟",
+ onRetFile:"أنت تراجع ملف رد العميل مباشرة. بعد الانتهاء اضغط «إصدار ملف للعميل» لإرسال النتيجة، أو استورد هذا الملف في ملفك الرئيسي.",
+ big:"الملف كبير",saved:"تم الحفظ",copied:"تم",delQ:"حذف هذا المرفق؟",localNote:"يتم حفظ عملكم تلقائياً على هذا الجهاز.",
+ lastUpd:"آخر تحديث",nFiles:"مرفقات",subj:"متطلبات المراجعة",mailBody:"مرفق ملف بوابة متطلبات المراجعة. يرجى فتحه بالمتصفح (Chrome أو Edge)، ورفع المستندات المطلوبة، ثم الضغط على «حفظ وتجهيز الرد» وإرسال الملف الناتج إلينا.",
+ replyMail:"مرفق ملف الرد على متطلبات المراجعة.",areaReq:"مجالات المتطلبات"},
+en:{app:"Audit Requirements Portal",appS:"Exchange requirements and documents between the audit team and the client",aud:"Auditor mode",cli:"Client portal",lang:"العربية",
+ tOv:"Overview",tReq:"Requirements",tChat:"General chat",tTpl:"Templates",tSet:"Setup",tHome:"Home",tTodo:"To do",tRev:"Under review",tDone:"Accepted",
+ issue:"📤 Issue client file",imp:"📥 Import client reply",xls:"📊 Export Excel",zip:"🗜 Download attachments",saveM:"💾 Save master file",saveR:"💾 Save & prepare reply",
+ req:"Requested",sub:"Under review",ret:"Returned",acc:"Accepted",na:"Not applicable",
+ total:"Total requirements",out:"Not sent yet",late:"Overdue",poc:"Completion",items:"items",
+ byArea:"Completion by area",inbox:"Awaiting your review",feed:"Recent activity",nothing:"Nothing here right now",
+ search:"Search code or title...",all:"All",allAreas:"All areas",onlyLate:"Overdue only",
+ due:"Due date",prio:"Priority",high:"High",normal:"Normal",tpl:"Template attached",files:"Attachments",
+ tplH:"Template for this item",tplHint:"Download the template, prepare it on company letterhead, sign it, then upload it here.",dl:"Download",
+ attH:"Uploaded documents",noFiles:"No documents uploaded yet",drop:"📎 Drag files here or click to choose",byAud:"from auditor",byCli:"from client",
+ chatH:"Discussion on this item",typeMsg:"Type a message...",send:"Send",
+ submit:"✓ Submit for review",naBtn:"Not applicable to us",accept:"✓ Accept",ret_:"↩ Return to client",reopen:"Reopen",markNa:"Mark N/A",
+ needFile:"Upload a document or write a note in the chat before submitting",
+ retQ:"Reason for return (visible to the client)",naQ:"Explain why it does not apply",cancel:"Cancel",ok:"Confirm",
+ sysSub:"Client submitted the item for review",sysNa:"Client requested the item be marked N/A",sysAcc:"Item accepted ✓",sysRet:"Item returned for completion",sysReo:"Item reopened",sysNaA:"Item marked not applicable",sysIssue:"Auditor issued a new portal version",
+ general:"General",you:"You",auditor:"Audit team",client:"Client",
+ hello:"Welcome",heroT:"Please upload the requested documents below before",daysLeft:"days left",overdue:"overdue",
+ how1:"① Open an item and upload",how2:"② Click «Submit for review»",how3:"③ Save the reply and send it to us",
+ startTodo:"Start with your to-do list",tplLib:"Ready-made company templates",tplFor:"For item",
+ setEng:"Engagement details",cName:"Client name",fy:"Financial year end",dueAll:"Submission deadline",cContact:"Client contact name",cEmail:"Client email",
+ team:"Audit team (sender)",aEmail:"Audit team email (receives replies)",firm:"Firm name",pin:"Auditor access code",pinNew:"New code (leave blank to keep)",
+ setLib:"Requirements list for this client",setLibH:"Enable only the items you need and adjust priority and dates. Disabled items are hidden from the client.",
+ addItem:"➕ Add custom item",area:"Area",textAr:"Arabic text",textEn:"English text",noTpl:"No template",add:"Add",
+ wizT:"Set up a new portal",wizS:"One step and the portal is ready to send to the client",start:"Create portal",
+ pinAsk:"Enter the auditor access code",pinBad:"Incorrect code",pinReq:"Choose an access code (at least 4 characters)",audLogin:"🔐 Audit team login",audOut:"Exit auditor mode",
+ issuedT:"Client file ready",issuedB:"The portal file was downloaded. Attach it to a message to the client (email/WhatsApp/OneDrive). The client opens it in a browser, no internet needed.",mailOpen:"✉ Open a ready email",
+ replyT:"Your reply was saved",replyB:"The reply file was downloaded. Attach it to an email to the audit team. You can keep working on the same file later.",
+ impOk:"Client reply imported",impNew:"new files",impMsg:"new messages",impSub:"items awaiting review",impBad:"This file has no valid portal data",impOther:"This file belongs to a different engagement. Continue?",
+ onRetFile:"You are reviewing the client's reply file directly. When done, click «Issue client file» to send the result back, or import this file into your master file.",
+ big:"File is large",saved:"Saved",copied:"Done",delQ:"Delete this attachment?",localNote:"Your work is saved automatically on this device.",
+ lastUpd:"Last update",nFiles:"files",subj:"Audit requirements",mailBody:"Please find attached the audit requirements portal file. Open it in a browser (Chrome or Edge), upload the requested documents, then click «Save & prepare reply» and send us the resulting file.",
+ replyMail:"Please find attached our reply file to the audit requirements.",areaReq:"Requirement areas"}};
+const MON={ar:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
+
+
+Object.assign(I.ar,{how3:"③ تابع ملاحظات فريق المراجعة هنا",
+ clients:"العملاء",newEng:"➕ عميل جديد",back:"→ كل العملاء",openDrive:"📁 فولدر Drive",clientLink:"رابط العميل",copy:"نسخ",copied:"تم النسخ",
+ sendLink:"✉ إرسال الرابط للعميل بالبريد",sentOk:"تم إرسال الرابط إلى بريد العميل",newLink:"🔄 إنشاء رابط جديد (يلغي القديم)",newLinkQ:"سيتوقف الرابط الحالي عن العمل. متابعة؟",
+ archive:"أرشفة العميل",unarchive:"إلغاء الأرشفة",archived:"مؤرشف",showArch:"عرض المؤرشف",
+ notifyAud:"أرسل لي بريداً عندما يرسل العميل بنداً",notifyCli:"أرسل للعميل بريداً عندما أُرجع له بنداً",
+ setupT:"تفعيل البوابة لأول مرة",setupS:"اختر كلمة مرور لفريق المراجعة (6 أحرف على الأقل). ستحتاجها لفتح البوابة.",pw:"كلمة المرور",pw2:"تأكيد كلمة المرور",enter:"دخول",
+ loginT:"دخول فريق المراجعة",badPw:"كلمة المرور غير صحيحة",locked:"محاولات كثيرة، حاول بعد 15 دقيقة",weak:"كلمة المرور قصيرة",mismatch:"كلمتا المرور غير متطابقتين",
+ invalid:"الرابط غير صالح أو انتهت صلاحيته. تواصل مع فريق المراجعة.",
+ online:"متصل",offline:"غير متصل",upd:"آخر تحديث",uploading:"جاري الرفع",
+ tplAdmin:"نماذج الشركة (Word)",tplAdminH:"ارفع النماذج مرة واحدة وستظهر لكل العملاء تلقائياً في البنود المرتبطة بها. يمكنك اختيار التسعة ملفات مرة واحدة وسيتم ربطها حسب رقمها (01–09).",
+ upAll:"⬆ رفع النماذج",uploaded:"مرفوع",missing:"غير مرفوع",replace:"استبدال",
+ changePw:"تغيير كلمة المرور",oldPw:"الحالية",newPw:"الجديدة",
+ noEng:"لا يوجد عملاء بعد. ابدأ بإضافة أول عميل.",pend:"بانتظار مراجعتك",
+ createEng:"إنشاء البوابة",openDriveF:"فتح في Drive",errGen:"حدث خطأ، حاول مرة أخرى",
+ linkHint:"أرسل هذا الرابط للعميل. يفتحه من أي جهاز بدون تسجيل دخول، وكل ما يرفعه يظهر لك هنا مباشرة.",
+ tooBig:"الملف أكبر من 40 ميجا",logout:"خروج"});
+Object.assign(I.en,{how3:"③ Follow the audit team's notes here",
+ clients:"Clients",newEng:"➕ New client",back:"← All clients",openDrive:"📁 Drive folder",clientLink:"Client link",copy:"Copy",copied:"Copied",
+ sendLink:"✉ Email the link to the client",sentOk:"Link emailed to the client",newLink:"🔄 Generate new link (disables old)",newLinkQ:"The current link will stop working. Continue?",
+ archive:"Archive client",unarchive:"Unarchive",archived:"Archived",showArch:"Show archived",
+ notifyAud:"Email me when the client submits an item",notifyCli:"Email the client when I return an item",
+ setupT:"First-time activation",setupS:"Choose a password for the audit team (at least 6 characters). You'll need it to open the portal.",pw:"Password",pw2:"Confirm password",enter:"Sign in",
+ loginT:"Audit team sign-in",badPw:"Incorrect password",locked:"Too many attempts, try again in 15 minutes",weak:"Password too short",mismatch:"Passwords do not match",
+ invalid:"This link is invalid or has expired. Please contact the audit team.",
+ online:"Online",offline:"Offline",upd:"Updated",uploading:"Uploading",
+ tplAdmin:"Company templates (Word)",tplAdminH:"Upload the templates once and they appear for every client on the linked items. You can select all nine files at once; they are matched by number (01–09).",
+ upAll:"⬆ Upload templates",uploaded:"Uploaded",missing:"Missing",replace:"Replace",
+ changePw:"Change password",oldPw:"Current",newPw:"New",
+ noEng:"No clients yet. Start by adding your first client.",pend:"Awaiting your review",
+ createEng:"Create portal",openDriveF:"Open in Drive",errGen:"Something went wrong, please try again",
+ linkHint:"Send this link to the client. They open it from any device without signing in, and everything they upload appears here instantly.",
+ tooBig:"File is larger than 40 MB",logout:"Sign out"});
+/* ================= TEMPLATES ================= */
+const TPL={
+ ar:{f:"01_Trade_Receivable_Confirmation.docx",ar:"مصادقة رصيد ذمم مدينة تجارية",en:"Trade receivable confirmation"},
+ ap:{f:"02_Trade_Payable_Confirmation.docx",ar:"مصادقة رصيد ذمم دائنة تجارية",en:"Trade payable confirmation"},
+ bank:{f:"03_Bank_Confirmation.docx",ar:"مصادقة بنكية",en:"Bank confirmation"},
+ rpf:{f:"04_Due_from_Related_Party.docx",ar:"مصادقة مستحق من طرف ذي علاقة",en:"Due from related party confirmation"},
+ rpt:{f:"05_Due_to_Related_Party.docx",ar:"مصادقة مستحق إلى طرف ذي علاقة",en:"Due to related party confirmation"},
+ as:{f:"06_Advance_to_Supplier.docx",ar:"مصادقة دفعات مقدمة لمورد",en:"Advance to supplier confirmation"},
+ ac:{f:"07_Advance_from_Customer.docx",ar:"مصادقة دفعات مقدمة من عميل",en:"Advance from customer confirmation"},
+ emp:{f:"08_Employee_Balances.docx",ar:"مصادقة ذمم موظف",en:"Employee balances confirmation"},
+ legal:{f:"09_Legal_Counsel_Letter.docx",ar:"خطاب المستشار القانوني",en:"Legal counsel letter"}};
+
+/* ================= LIBRARY ================= */
+const AREAS=[
+["GOV","بيانات الشركة والحوكمة","Corporate & governance","🏛️"],["FIN","الدفاتر والقوائم المالية","Accounting records & FS","📒"],["CNF","المصادقات","Confirmations","✉️"],
+["FA","الأصول الثابتة وعقود الإيجار","Fixed assets & leases","🏗️"],["INV","المخزون","Inventory","📦"],["REC","الذمم المدينة والأصول الأخرى","Receivables & other assets","🧾"],
+["CSH","النقد والتمويل","Cash & financing","🏦"],["LIA","الالتزامات والمخصصات","Liabilities & provisions","📑"],["TAX","الزكاة والضرائب","Zakat & taxes","⚖️"],
+["PL","الإيرادات والمصروفات","Revenue & expenses","📈"],["HR","الرواتب والموارد البشرية","Payroll & HR","👥"],["IC","الرقابة الداخلية والأنظمة","Internal control & IT","🛡️"]];
+/* [code, en, ar, template, high?] tokens: {YE} {Y} {Y0} {Y1} {SUB} */
+const LIB=[
+["GOV-01","Latest commercial registration and valid licences.","السجل التجاري (آخر تحديث) والتراخيص السارية."],
+["GOV-02","Articles of association / bylaws and any amendments.","عقد التأسيس / النظام الأساسي وأي تعديلات عليه."],
+["GOV-03","Organisational chart and list of key management.","الهيكل التنظيمي وقائمة كبار التنفيذيين."],
+["GOV-04","Board / managers' minutes and resolutions for {Y} and {Y1} to date.","محاضر وقرارات مجلس الإدارة / المديرين لعامي {Y} و{Y1} حتى تاريخه."],
+["GOV-05","General assembly / partners' minutes for {Y} and {Y1} to date.","محاضر الجمعية العامة / الشركاء لعامي {Y} و{Y1} حتى تاريخه."],
+["GOV-06","Audit committee minutes, if any.","محاضر لجنة المراجعة، إن وجدت."],
+["GOV-07","Significant contracts signed or renewed during {Y}.","العقود الجوهرية الموقعة أو المجددة خلال عام {Y}."],
+["GOV-08","Focal person for each area (name, email, mobile).","مسؤول التواصل لكل مجال (الاسم – البريد – الجوال)."],
+["FIN-01","Final trial balance as at {YE} mapped to the financial statement captions (Excel).","ميزان المراجعة النهائي في {YE} مبوّباً على بنود القوائم المالية (Excel).",0,1],
+["FIN-02","Draft financial statements and notes for {Y}.","مسودة القوائم المالية والإيضاحات لعام {Y}.",0,1],
+["FIN-03","Full general ledger / journal entries dump for {Y} (Excel).","تفريغ دفتر الأستاذ العام / جميع القيود لعام {Y} (Excel).",0,1],
+["FIN-04","Chart of accounts and accounting policies.","دليل الحسابات والسياسات المحاسبية."],
+["FIN-05","Explanations of significant movements compared with {Y0}.","تفسير التغيرات الجوهرية مقارنة بعام {Y0}."],
+["FIN-06","Manual and year-end adjusting entries with supporting documents.","القيود اليدوية وقيود التسوية لنهاية السنة مع المستندات المؤيدة."],
+["FIN-07","Subsequent events after {YE} up to date.","الأحداث اللاحقة بعد {YE} حتى تاريخه."],
+["CNF-01","Listing of all customers, suppliers and related parties with balances, addresses and e-mails (for selecting confirmation samples).","كشف بجميع العملاء والموردين والأطراف ذات العلاقة بأرصدتهم وعناوينهم وبريدهم الإلكتروني (لاختيار عينة المصادقات).",0,1],
+["CNF-02","Customer confirmation letters for the selected customers, on company letterhead per the attached template, signed and stamped.","خطابات مصادقة العملاء المختارين على ورق الشركة وفق النموذج المرفق، موقعة ومختومة.","ar",1],
+["CNF-03","Supplier confirmation letters for the selected suppliers, per the attached template, signed and stamped.","خطابات مصادقة الموردين المختارين وفق النموذج المرفق، موقعة ومختومة.","ap",1],
+["CNF-04","Bank confirmation letters for all banks (including accounts closed during the year), per the attached template, signed by authorised signatories.","خطابات المصادقة البنكية لجميع البنوك (بما فيها الحسابات المغلقة خلال العام) وفق النموذج المرفق، موقعة من المفوضين بالتوقيع.","bank",1],
+["CNF-05","Confirmation letters for amounts due from related parties, per the attached template.","خطابات مصادقة المبالغ المستحقة من الأطراف ذات العلاقة وفق النموذج المرفق.","rpf",1],
+["CNF-06","Confirmation letters for amounts due to related parties, per the attached template.","خطابات مصادقة المبالغ المستحقة إلى الأطراف ذات العلاقة وفق النموذج المرفق.","rpt",1],
+["CNF-07","Confirmation letters for advances paid to suppliers, per the attached template.","خطابات مصادقة الدفعات المقدمة للموردين وفق النموذج المرفق.","as"],
+["CNF-08","Confirmation letters for advances received from customers, per the attached template.","خطابات مصادقة الدفعات المقدمة من العملاء وفق النموذج المرفق.","ac"],
+["CNF-09","Employee balance confirmation letters for the selected employees, per the attached template.","خطابات مصادقة أرصدة الموظفين المختارين وفق النموذج المرفق.","emp"],
+["CNF-10","Legal counsel letters to all lawyers / legal advisors of the company, per the attached template.","خطابات المستشار القانوني لجميع المحامين / المستشارين القانونيين للشركة وفق النموذج المرفق.","legal",1],
+["FA-01","Fixed asset register as at {YE}, reconciled to the trial balance.","سجل الأصول الثابتة في {YE} مطابقاً مع ميزان المراجعة."],
+["FA-02","Roll-forward of cost and accumulated depreciation by asset class (Excel).","جدول حركة التكلفة ومجمع الإهلاك لكل فئة من الأصول (Excel)."],
+["FA-03","Listing of additions during {Y} with invoices and supporting documents.","بيان الإضافات خلال عام {Y} مع الفواتير والمستندات المؤيدة."],
+["FA-04","Listing of disposals, gain / loss computation and approvals.","بيان الاستبعادات واحتساب الربح / الخسارة والاعتمادات."],
+["FA-05","Depreciation computation and useful lives policy.","احتساب الإهلاك وسياسة الأعمار الإنتاجية."],
+["FA-06","Fixed asset physical count sheets as at {YE}.","محاضر الجرد الفعلي للأصول الثابتة في {YE}."],
+["FA-07","Title deeds and vehicle registrations for owned assets.","صكوك الملكية واستمارات المركبات للأصول المملوكة."],
+["FA-08","Capital work in progress breakdown and completion status.","تفاصيل المشروعات تحت التنفيذ ونسب الإنجاز."],
+["FA-09","Intangible assets register and amortisation computation.","سجل الأصول غير الملموسة واحتساب الإطفاء."],
+["FA-10","Lease contracts and IFRS 16 computation (right-of-use assets and lease liabilities) with movement.","عقود الإيجار واحتساب المعيار الدولي 16 (أصول حق الاستخدام والتزامات الإيجار) مع الحركة."],
+["FA-11","Impairment indicators assessment, if any.","دراسة مؤشرات الانخفاض في القيمة، إن وجدت."],
+["INV-01","Inventory listing as at {YE} (item, quantity, unit cost, value) reconciled to the trial balance.","كشف المخزون في {YE} (الصنف – الكمية – تكلفة الوحدة – القيمة) مطابقاً مع الميزان."],
+["INV-02","Count instructions, count sheets and reconciliation of count differences.","تعليمات الجرد ومحاضر الجرد وتسوية فروقات الجرد."],
+["INV-03","Inventory ageing and slow-moving / obsolete items analysis.","أعمار المخزون وتحليل الأصناف الراكدة / المتقادمة."],
+["INV-04","Inventory provision computation and movement.","احتساب مخصص المخزون وحركته."],
+["INV-05","Costing method and cost build-up for selected items.","طريقة التكلفة وتفاصيل تكلفة أصناف مختارة."],
+["INV-06","Subsequent sales invoices for selected items (net realisable value).","فواتير البيع اللاحقة لأصناف مختارة (صافي القيمة القابلة للتحقق)."],
+["INV-07","Cut-off: last 10 and first 10 receiving and issue notes around {YE}.","اختبار القطع: آخر 10 وأول 10 أذون استلام وصرف حول {YE}."],
+["INV-08","Goods in transit and goods held by third parties.","البضاعة بالطريق والبضاعة لدى الغير."],
+["REC-01","Customer balances for {Y} and {Y0} with ageing as at {YE}.","أرصدة العملاء لعامي {Y} و{Y0} مع أعمار الديون في {YE}.",0,1],
+["REC-02","Expected credit loss policy, computation and provision movement.","سياسة الخسائر الائتمانية المتوقعة واحتسابها وحركة المخصص."],
+["REC-03","Subsequent receipts from customers from {SUB} to date.","التحصيلات اللاحقة من العملاء من {SUB} حتى تاريخه."],
+["REC-04","Credit notes issued after {YE}.","الإشعارات الدائنة الصادرة بعد {YE}."],
+["REC-05","Prepayments breakdown and amortisation schedule.","تفاصيل المصروفات المدفوعة مقدماً وجدول إطفائها."],
+["REC-06","Advances to suppliers listing with ageing.","كشف الدفعات المقدمة للموردين مع أعمارها."],
+["REC-07","Employee advances, loans and custody listing.","كشف سلف وقروض وعهد الموظفين."],
+["REC-08","Other receivables and accrued revenue breakdown.","تفاصيل الأرصدة المدينة الأخرى والإيرادات المستحقة."],
+["REC-09","Related parties list with transactions and balances for {Y}.","قائمة الأطراف ذات العلاقة مع المعاملات والأرصدة لعام {Y}."],
+["REC-10","Investments: statements, valuation and supporting documents, if any.","الاستثمارات: الكشوف والتقييم والمستندات المؤيدة، إن وجدت."],
+["CSH-01","List of all bank accounts, including accounts opened / closed during the year (on company letterhead).","قائمة بجميع الحسابات البنكية بما فيها المفتوحة / المغلقة خلال العام (على ورق الشركة)."],
+["CSH-02","Bank statements for December {Y} and January {Y1}.","كشوف الحسابات البنكية لشهري ديسمبر {Y} ويناير {Y1}.",0,1],
+["CSH-03","Bank reconciliations as at {YE} with supporting items.","مذكرات التسوية البنكية في {YE} مع مستندات البنود المعلقة.",0,1],
+["CSH-04","Cash count / petty cash certificate as at {YE}.","محضر جرد النقدية / شهادة العهد النقدية في {YE}."],
+["CSH-05","Authorised bank signatories and delegation of authority.","المفوضون بالتوقيع البنكي وجدول الصلاحيات."],
+["CSH-06","Deposit certificates, maturities and profit computation.","شهادات الودائع واستحقاقاتها واحتساب عوائدها."],
+["CSH-07","Loan and facility agreements with repayment schedules.","اتفاقيات القروض والتسهيلات وجداول السداد."],
+["CSH-08","Loan movement, finance cost computation and covenant compliance.","حركة القروض واحتساب تكاليف التمويل والالتزام بالتعهدات."],
+["CSH-09","Letters of guarantee and letters of credit listing.","كشف خطابات الضمان والاعتمادات المستندية."],
+["LIA-01","Supplier balances for {Y} and {Y0}.","أرصدة الموردين لعامي {Y} و{Y0}.",0,1],
+["LIA-02","Statements of major suppliers and reconciliations.","كشوف حسابات الموردين الرئيسيين ومذكرات التسوية."],
+["LIA-03","Payments made from {SUB} to date (search for unrecorded liabilities).","المدفوعات من {SUB} حتى تاريخه (للبحث عن الالتزامات غير المسجلة)."],
+["LIA-04","Accruals and other payables breakdown with basis of calculation.","تفاصيل المصروفات المستحقة والأرصدة الدائنة الأخرى وأسس احتسابها."],
+["LIA-05","Advances from customers and deferred revenue listing.","كشف الدفعات المقدمة من العملاء والإيرادات المؤجلة."],
+["LIA-06","End-of-service benefits: employee data, actuarial report and provision movement.","مكافأة نهاية الخدمة: بيانات الموظفين وتقرير الخبير الاكتواري وحركة المخصص."],
+["LIA-07","Leave and air-ticket provision computations.","احتساب مخصصات الإجازات وتذاكر السفر."],
+["LIA-08","Contingent liabilities, commitments and legal cases listing.","كشف الالتزامات المحتملة والارتباطات والقضايا."],
+["LIA-09","Equity: capital documents, dividends and statutory reserve.","حقوق الملكية: مستندات رأس المال والتوزيعات والاحتياطي النظامي."],
+["TAX-01","Zakat / income tax return and certificate for {Y0}, and status of prior years.","إقرار وشهادة الزكاة / ضريبة الدخل لعام {Y0} وموقف السنوات السابقة."],
+["TAX-02","Zakat / tax computation for {Y} and provision movement.","احتساب الزكاة / الضريبة لعام {Y} وحركة المخصص."],
+["TAX-03","Assessments, objections and correspondence with ZATCA.","الربوط والاعتراضات والمراسلات مع هيئة الزكاة والضريبة والجمارك."],
+["TAX-04","VAT returns for {Y} reconciled to revenue and the trial balance.","إقرارات ضريبة القيمة المضافة لعام {Y} مطابقة مع الإيرادات والميزان."],
+["TAX-05","Withholding tax returns and payments, if any.","إقرارات وسدادات ضريبة الاستقطاع، إن وجدت."],
+["PL-01","Revenue by stream, customer and month reconciled to the trial balance and VAT.","الإيرادات حسب النشاط والعميل والشهر مطابقة مع الميزان وضريبة القيمة المضافة.",0,1],
+["PL-02","Major customer contracts and revenue recognition policy.","عقود العملاء الرئيسية وسياسة الاعتراف بالإيراد."],
+["PL-03","Sales invoices and delivery evidence for the selected samples.","فواتير المبيعات وما يثبت التسليم للعينات المختارة."],
+["PL-04","Sales cut-off: last 10 and first 10 invoices around {YE}.","اختبار قطع المبيعات: آخر 10 وأول 10 فواتير حول {YE}."],
+["PL-05","Cost of revenue breakdown and cost of goods sold reconciliation.","تفاصيل تكلفة الإيرادات ومعادلة تكلفة المبيعات."],
+["PL-06","Purchases listing and supporting documents for the selected samples.","كشف المشتريات ومستندات العينات المختارة."],
+["PL-07","General, administrative and selling expenses breakdown with ledger detail.","تفاصيل المصروفات العمومية والإدارية والبيعية مع كشوف الأستاذ."],
+["PL-08","Supporting documents for the selected expense samples.","مستندات عينات المصروفات المختارة."],
+["PL-09","Other income and finance cost breakdown.","تفاصيل الإيرادات الأخرى وتكاليف التمويل."],
+["HR-01","Monthly payroll summary for {Y} reconciled to the ledger and GOSI.","ملخص الرواتب الشهري لعام {Y} مطابقاً مع الأستاذ والتأمينات الاجتماعية."],
+["HR-02","Payroll registers and bank transfers for the selected months.","مسيرات الرواتب والتحويلات البنكية للأشهر المختارة."],
+["HR-03","Joiners and leavers listing with contracts and final settlements.","كشف الموظفين الجدد والمغادرين مع العقود والمخالصات النهائية."],
+["HR-04","GOSI certificate and monthly statements.","شهادة التأمينات الاجتماعية والكشوف الشهرية."],
+["HR-05","Employment contracts for the selected employees.","عقود العمل للموظفين المختارين."],
+["HR-06","Key management personnel compensation for {Y}.","مكافآت ومزايا كبار التنفيذيين لعام {Y}."],
+["IC-01","Process descriptions for revenue, purchases, payroll and treasury cycles.","وصف إجراءات دورات الإيرادات والمشتريات والرواتب والخزينة."],
+["IC-02","Approved delegation of authority (approval matrix).","جدول الصلاحيات المعتمد (مصفوفة الاعتماد)."],
+["IC-03","One complete transaction per cycle for walkthrough testing.","معاملة كاملة واحدة لكل دورة لاختبار تتبع الإجراءات."],
+["IC-04","Accounting / ERP system description, user access list and changes during the year.","وصف النظام المحاسبي، وقائمة صلاحيات المستخدمين والتغييرات خلال العام."],
+["IC-05","Internal audit reports issued during {Y}, if any.","تقارير المراجعة الداخلية الصادرة خلال عام {Y}، إن وجدت."]];
+
+
+/* ================= API ================= */
+function api(fn){const args=[].slice.call(arguments,1);busy(1);
+  return new Promise((res,rej)=>{google.script.run.withSuccessHandler(r=>{busy(-1);let o;try{o=JSON.parse(r)}catch(e){rej(new Error("PARSE"));return}o.ok?res(o.d):rej(new Error(o.e))}).withFailureHandler(e=>{busy(-1);rej(e)})[fn].apply(null,args)})}
+let BUSY=0;function busy(n){BUSY+=n;document.getElementById("busy").classList.toggle("on",BUSY>0)}
+const AUTH=()=>BOOT.c?{c:BOOT.c}:{s:SESS};
+let SESS="";try{SESS=sessionStorage.getItem("iacS")||""}catch(e){}
+function errMsg(e){const m=String(e&&e.message||e);return {BADPW:T("badPw"),LOCKED:T("locked"),WEAK:T("weak"),AUTH:T("invalid")}[m]||T("errGen")+" ("+m+")"}
+
+/* ================= STATE ================= */
+let MODE="load",D=null,R="aud",LANG="ar",LIST=[],LINK="",FOLDER="",TPLS={},ONLINE=true,LASTSYNC=0,SHOWARCH=false;
+const UI={tab:null,st:"all",area:"all",q:"",late:false,open:null,closed:{}};
+try{LANG=localStorage.getItem("iacLang")||"ar"}catch(e){}
+const now=()=>Date.now();
+const todayISO=()=>new Date().toISOString().slice(0,10);
+/* ================= HELPERS ================= */
+const $=s=>document.querySelector(s);
+const T=k=>(I[LANG][k]??k);
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function yeD(){const d=new Date(((D&&D.eng.ye)||"2026-12-31")+"T00:00:00");return isNaN(d)?new Date("2026-12-31T00:00:00"):d}
+function fmtD(d,l){l=l||LANG;return d.getDate()+" "+MON[l][d.getMonth()]+" "+d.getFullYear()}
+function fmtISO(s,l){if(!s)return"—";const d=new Date(s+"T00:00:00");return isNaN(d)?s:fmtD(d,l)}
+function fmtTs(t,l){l=l||LANG;const d=new Date(t);return d.toLocaleDateString(l==="ar"?"ar-EG":"en-GB",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString(l==="ar"?"ar-EG":"en-GB",{hour:"2-digit",minute:"2-digit"})}
+function tok(s,l){const d=yeD(),y=d.getFullYear(),n=new Date(d);n.setDate(n.getDate()+1);
+  return String(s).replace(/\{YE\}/g,fmtD(d,l)).replace(/\{Y0\}/g,y-1).replace(/\{Y1\}/g,y+1).replace(/\{Y\}/g,y).replace(/\{SUB\}/g,fmtD(n,l))}
+const itxt=(it,l)=>tok(it[l||LANG]||it.en||it.ar,l||LANG);
+const aName=(a,l)=>{const x=AREAS.find(z=>z[0]===a);return x?(l||LANG)==="ar"?x[1]:x[2]:a};
+const aIcon=a=>(AREAS.find(z=>z[0]===a)||[])[3]||"📁";
+const itemsInc=()=>D.items.filter(i=>i.inc);
+const dueOf=it=>it.due||D.eng.due||"";
+const isLate=it=>(it.st==="req"||it.st==="ret")&&dueOf(it)&&dueOf(it)<todayISO();
+const filesOf=id=>D.files.filter(f=>f.item===id&&!f.del);
+const msgsOf=id=>D.msgs.filter(m=>(m.item||"gen")===(id||"gen"));
+function seenMap(){try{return JSON.parse(localStorage.getItem("iacSeen_"+D.id+"_"+R)||"{}")}catch(e){return{}}}
+function unread(key){const seen=seenMap()[key]||0;return D.msgs.filter(m=>(m.item||"gen")===key&&m.by!==R&&m.t!=="issue"&&m.at>seen).length}
+function markSeen(key){const m=seenMap();m[key]=now();try{localStorage.setItem("iacSeen_"+D.id+"_"+R,JSON.stringify(m))}catch(e){}}
+function stats(list){const c={req:0,sub:0,ret:0,acc:0,na:0,late:0};list.forEach(i=>{c[i.st]++;if(isLate(i))c.late++});c.total=list.length;const app=c.total-c.na;c.poc=app?Math.round(c.acc/app*100):0;c.done=c.acc+c.na;return c}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3600)}
+function kb(n){return n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
+function b64ToBytes(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.target="_self";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function safeName(s){return String(s||"").replace(/[\\/:*?"<>|]+/g," ").trim()||"Client"}
+function stChip(st){return `<span class="chip st-${st}">${T(st)}</span>`}
+function fileIcon(n){n=n.toLowerCase();return /\.(xlsx?|csv)$/.test(n)?"📊":/\.pdf$/.test(n)?"📕":/\.(docx?)$/.test(n)?"📘":/\.(png|jpe?g|gif|webp)$/.test(n)?"🖼️":/\.(zip|rar|7z)$/.test(n)?"🗜️":"📄"}
+function sysText(m){const map={submit:"sysSub",na_req:"sysNa",accept:"sysAcc",return:"sysRet",reopen:"sysReo",na:"sysNaA",issue:"sysIssue"};return map[m.t]?T(map[m.t])+(m.txt?" — "+m.txt:""):m.txt}
+const stamp=()=>{const d=new Date();return d.toISOString().slice(0,10)+"_"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")};
+function readB64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const s=String(r.result);res(s.slice(s.indexOf(",")+1))};r.onerror=rej;r.readAsDataURL(file)})}
+function copyText(t){const done=()=>toast(T("copied"));
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallback())}else fallback();
+  function fallback(){const i=document.createElement("textarea");i.value=t;document.body.appendChild(i);i.select();try{document.execCommand("copy");done()}catch(e){}i.remove()}}
+
+async function sha(t){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return "x"+h}}
+/* ================= MODAL ================= */
+function modal(html,bind){$("#mbox").innerHTML=html;$("#modal").classList.add("show");bind&&bind($("#mbox"))}
+function closeModal(){$("#modal").classList.remove("show")}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+function ask(title,ph,cb,required=true){
+  modal(`<h3>${esc(title)}</h3><textarea id="mq" rows="4" placeholder="${esc(ph||"")}"></textarea><div class="err" id="me"></div><div class="mrow"><button class="btn o" id="mc">${T("cancel")}</button><button class="btn p" id="mo">${T("ok")}</button></div>`,b=>{
+    b.querySelector("#mq").focus();b.querySelector("#mc").onclick=closeModal;
+    b.querySelector("#mo").onclick=()=>{const v=b.querySelector("#mq").value.trim();if(required&&!v){b.querySelector("#me").textContent="✱";return}closeModal();cb(v)}});
+}
+function confirmBox(title,cb){modal(`<h3>${esc(title)}</h3><div class="mrow"><button class="btn o" id="mc">${T("cancel")}</button><button class="btn p" id="mo">${T("ok")}</button></div>`,b=>{b.querySelector("#mc").onclick=closeModal;b.querySelector("#mo").onclick=()=>{closeModal();cb()}})}
+
+/* ================= BOOT / AUTH ================= */
+async function boot(){
+  try{const r=await api("apiInit",AUTH());MODE=r.mode;
+    if(MODE==="cli"){R="cli";await openEng(r.id);startPoll();return}
+    if(MODE==="aud"){R="aud";await loadList();return}
+    render();
+  }catch(e){MODE="error";$("#main").innerHTML=`<div class="card pad empty">${esc(errMsg(e))}</div>`}
+}
+async function loadList(){if(/\.github\.io$/.test(location.hostname))api("apiSetPortalUrl",AUTH(),location.origin+location.pathname).catch(()=>{});const r=await api("apiList",AUTH());LIST=r.list||[];BOOT.url=r.url||BOOT.url;MODE="list";D=null;UI.open=null;render();
+  api("apiTplList",AUTH()).then(t=>{TPLS=t||{}}).catch(()=>{})}
+async function openEng(id){const r=await api("apiGet",AUTH(),id,0);D=r.D;LINK=r.link||"";FOLDER=r.folder||"";MODE="eng";LASTSYNC=now();ONLINE=true;
+  if(R==="aud"&&!UI.tab)UI.tab="ov";
+  api("apiTplList",AUTH()).then(t=>{TPLS=t||{};if(UI.tab==="tpl"||UI.open)render()}).catch(()=>{});render()}
+async function refresh(force){if(!D)return;try{const r=await api("apiGet",AUTH(),D.id,force?0:D.rev);ONLINE=true;LASTSYNC=now();
+    if(!r.same){D=r.D;if(r.link)LINK=r.link;render(true)}else paintLive()}catch(e){ONLINE=false;paintLive()}}
+let POLL=null;function startPoll(){clearInterval(POLL);POLL=setInterval(()=>{if(MODE==="eng"&&!document.hidden&&!$("#modal").classList.contains("show"))refresh()},12000)}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&MODE==="eng")refresh()});
+async function act(item,a,txt){try{await api("apiAct",AUTH(),D.id,item,a,txt||"");await refresh(true)}catch(e){toast(errMsg(e))}}
+
+/* ================= RENDER: SHELL ================= */
+function paintLive(){const l=$("#live");if(MODE!=="eng"){l.classList.add("hide");return}l.classList.remove("hide");l.classList.toggle("off",!ONLINE);
+  l.querySelector("span").textContent=(ONLINE?T("online"):T("offline"))+" · "+new Date(LASTSYNC).toLocaleTimeString(LANG==="ar"?"ar-EG":"en-GB",{hour:"2-digit",minute:"2-digit"})}
+function render(keep){
+  document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
+  $("#bLang").textContent=T("lang");paintCredit();paintLive();
+  const hr=$("#hRole");hr.classList.toggle("hide",MODE!=="eng");hr.textContent=R==="aud"?T("aud"):T("cli");
+  if(MODE!=="eng"){$("#tabs").innerHTML="";$("#hT").textContent=T("app");$("#hS").textContent=MODE==="list"?T("clients"):T("appS");
+    $("#hAct").innerHTML=MODE==="list"?`<button class="tb" id="bPw">🔑 ${T("changePw")}</button><button class="tb" id="bOut">${T("logout")}</button>`:"";
+    if(MODE==="list"){$("#bPw").onclick=changePw;$("#bOut").onclick=()=>{try{sessionStorage.removeItem("iacS")}catch(e){}SESS="";MODE="login";render()}}
+    $("#main").innerHTML=({setup:vSetupPw,login:vLogin,list:vClients,invalid:vInvalid,neweng:vNewEng}[MODE]||(()=>""))();
+    (BIND[MODE]||(()=>{}))();return}
+  $("#hT").textContent=T("app")+" — "+D.eng.client;
+  $("#hS").textContent=(LANG==="ar"?"السنة المالية المنتهية في ":"Year ended ")+fmtD(yeD());
+  const tabs=R==="aud"?[["ov",T("tOv")],["req",T("tReq")],["chat",T("tChat"),unread("gen")],["tpl",T("tTpl")],["set",T("tSet")]]
+    :[["home",T("tHome")],["todo",T("tTodo"),itemsInc().filter(i=>i.st==="req"||i.st==="ret").length],["rev",T("tRev")],["done",T("tDone")],["tpl",T("tTpl")],["chat",T("tChat"),unread("gen")]];
+  if(!UI.tab||!tabs.find(t=>t[0]===UI.tab))UI.tab=tabs[0][0];
+  $("#tabs").innerHTML=tabs.map(([k,l,n])=>`<button class="tab${UI.tab===k?" on":""}" data-k="${k}">${l}${n?`<span class="badge">${n}</span>`:""}</button>`).join("");
+  $("#tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{UI.tab=b.dataset.k;render();window.scrollTo(0,0)});
+  const acts=R==="aud"?[["back",T("back")],["link","🔗 "+T("clientLink")],["xls",T("xls")],["zip",T("zip")]].concat(FOLDER?[["drive",T("openDrive")]]:[]):[["xls",T("xls")]];
+  $("#hAct").innerHTML=acts.map(([k,l])=>`<button class="tb${k==="link"?" w":""}" data-a="${k}">${l}</button>`).join("");
+  $("#hAct").querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>ACT[b.dataset.a]());
+  // keep typed text & scroll across live refresh
+  const keepCt=$("#ct")?$("#ct").value:"",hadFocus=document.activeElement&&document.activeElement.id==="ct",keepQ=document.activeElement&&document.activeElement.id==="q",sy=window.scrollY;
+  $("#main").innerHTML=({ov:vOverview,req:vList,chat:vChat,tpl:vTpl,set:vSetup,home:vHome,todo:vList,rev:vList,done:vList}[UI.tab])();
+  BIND[UI.tab]&&BIND[UI.tab]();
+  if(UI.open)renderDrawer();
+  if(keep){window.scrollTo(0,sy);const c=$("#ct");if(c&&keepCt){c.value=keepCt}if(c&&hadFocus)c.focus();if(keepQ&&$("#q")){const q=$("#q");q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
+}
+const BIND={};
+function vInvalid(){return `<div class="card login"><div class="lg">🔒</div><p>${T("invalid")}</p></div>`}
+function vSetupPw(){return `<div class="card login"><div class="lg">🛡️</div><h2 style="color:var(--pd)">${T("setupT")}</h2><p class="mu sm">${T("setupS")}</p>
+  <input type="password" id="p1" placeholder="${T("pw")}"><input type="password" id="p2" placeholder="${T("pw2")}"><div class="err" id="pe"></div><button class="btn p big" id="pgo">${T("enter")}</button></div>`}
+BIND.setup=()=>{$("#p1").focus();$("#pgo").onclick=async()=>{const a=$("#p1").value,b=$("#p2").value;if(a.length<6){$("#pe").textContent=T("weak");return}if(a!==b){$("#pe").textContent=T("mismatch");return}
+  try{const r=await api("apiSetup",a);SESS=r.s;try{sessionStorage.setItem("iacS",SESS)}catch(e){}R="aud";await loadList()}catch(e){$("#pe").textContent=errMsg(e)}}};
+function vLogin(){return `<div class="card login"><div class="lg">🔐</div><h2 style="color:var(--pd)">${T("loginT")}</h2><input type="password" id="p1" placeholder="${T("pw")}"><div class="err" id="pe"></div><button class="btn p big" id="pgo">${T("enter")}</button></div>`}
+BIND.login=()=>{$("#p1").focus();const go=async()=>{try{const r=await api("apiLogin",$("#p1").value);SESS=r.s;try{sessionStorage.setItem("iacS",SESS)}catch(e){}R="aud";await loadList()}catch(e){$("#pe").textContent=errMsg(e)}};
+  $("#pgo").onclick=go;$("#p1").onkeydown=e=>{if(e.key==="Enter")go()}};
+function changePw(){modal(`<h3>🔑 ${T("changePw")}</h3><input type="password" id="o" placeholder="${T("oldPw")}"><input type="password" id="n" placeholder="${T("newPw")}"><div class="err" id="e"></div><div class="mrow"><button class="btn o" id="mc">${T("cancel")}</button><button class="btn p" id="mo">${T("ok")}</button></div>`,b=>{
+  b.querySelector("#mc").onclick=closeModal;b.querySelector("#mo").onclick=async()=>{try{await api("apiChangePw",AUTH(),b.querySelector("#o").value,b.querySelector("#n").value);closeModal();toast(T("saved"))}catch(e){b.querySelector("#e").textContent=errMsg(e)}}})}
+
+/* ================= CLIENTS LIST ================= */
+function vClients(){
+  const L=LIST.filter(x=>SHOWARCH||!x.archived).sort((a,b)=>(b.lastAt||0)-(a.lastAt||0));
+  let h=`<div class="card tools"><h2 class="sec" style="margin:0;flex:1">👥 ${T("clients")} <span class="mu sm">(${L.length})</span></h2><label class="toggle"><input type="checkbox" id="sa" ${SHOWARCH?"checked":""}> ${T("showArch")}</label><button class="btn p" id="ne">${T("newEng")}</button></div><div class="engs">`;
+  L.forEach(x=>{const app=(x.total||0)-(x.na||0),poc=app?Math.round((x.acc||0)/app*100):0;
+    h+=`<div class="card eng" data-e="${x.id}"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(x.client)}</h3>${x.archived?`<span class="chip st-na">${T("archived")}</span>`:""}</div>
+    <div class="sm mu">${LANG==="ar"?"السنة المنتهية في":"Year ended"} ${fmtISO(x.ye)} · ${T("dueAll")}: ${fmtISO(x.due)}</div>
+    <div class="trk"><i style="width:${x.total?(x.acc+x.na)/x.total*100:0}%;background:var(--acc)"></i><i style="width:${x.total?x.sub/x.total*100:0}%;background:var(--sub)"></i><i style="width:${x.total?x.ret/x.total*100:0}%;background:var(--ret)"></i></div>
+    <div class="meta"><span class="chip st-acc">${poc}%</span>${x.sub?`<span class="chip st-sub">⏳ ${x.sub} ${T("pend")}</span>`:""}${x.ret?`<span class="chip st-ret">${x.ret} ${T("ret")}</span>`:""}<span class="chip st-req">${x.req} ${T("req")}</span></div>
+    <div class="sm mu">${T("lastUpd")}: ${x.lastAt?fmtTs(x.lastAt):"—"} ${x.lastBy==="cli"?"· 🟡 "+T("client"):""}</div></div>`});
+  h+=`<div class="card eng newe" id="ne2">${T("newEng")}</div></div>`;if(!L.length)h=h.replace('<div class="engs">',`<div class="card pad empty" style="margin-bottom:14px">${T("noEng")}</div><div class="engs">`);
+  return h;
+}
+BIND.list=()=>{$("#ne").onclick=$("#ne2").onclick=()=>{MODE="neweng";render()};$("#sa").onchange=e=>{SHOWARCH=e.target.checked;render()};
+  document.querySelectorAll("[data-e]").forEach(c=>c.onclick=async()=>{UI.tab="ov";UI.open=null;await openEng(c.dataset.e);startPoll()})};
+function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+function fld(k,l,v,type="text"){return `<div class="fld"><label>${esc(l)}</label><input id="w_${k}" type="${type}" value="${esc(v||"")}"></div>`}
+function vNewEng(){const y=new Date().getFullYear(),ye=(new Date().getMonth()<6?y-1:y)+"-12-31";
+  return `<div class="card pad wiz"><h2 class="sec">🧭 ${T("wizT")}</h2><p class="mu" style="margin-top:-6px">${T("wizS")}</p><div class="fgrid">
+  ${fld("client",T("cName"),"")}${fld("ye",T("fy"),ye,"date")}${fld("due",T("dueAll"),addDays(21),"date")}${fld("contact",T("cContact"),"")}${fld("cEmail",T("cEmail"),"","email")}
+  ${fld("team",T("team"),localStorage.getItem("iacTeam")||"")}${fld("aEmail",T("aEmail"),localStorage.getItem("iacAEmail")||"","email")}${fld("firm",T("firm"),localStorage.getItem("iacFirm")||"شركة إنترناشيونال أوديترز للاستشارات المهنية")}</div>
+  <div class="err" id="werr"></div><div class="mrow"><button class="btn o" id="wbk">${T("cancel")}</button><button class="btn p big" id="wgo">${T("createEng")}</button></div></div>`}
+BIND.neweng=()=>{$("#wbk").onclick=()=>{MODE="list";render()};$("#wgo").onclick=async()=>{const g=k=>$("#w_"+k).value.trim();if(!g("client")){$("#werr").textContent=T("cName")+" ✱";return}
+  const eng={};["client","ye","due","contact","cEmail","team","aEmail","firm"].forEach(k=>eng[k]=g(k));eng.notifyAud=true;eng.notifyCli=true;
+  try{localStorage.setItem("iacTeam",eng.team);localStorage.setItem("iacAEmail",eng.aEmail);localStorage.setItem("iacFirm",eng.firm)}catch(e){}
+  const items=LIB.map(x=>({id:x[0],code:x[0],area:x[0].split("-")[0],en:x[1],ar:x[2],tpl:x[3]||"",pr:x[4]?"high":"normal",due:"",st:"req",inc:true}));
+  $("#wgo").disabled=true;try{const r=await api("apiCreate",AUTH(),eng,items);UI.tab="set";await openEng(r.id);startPoll()}catch(e){$("#werr").textContent=errMsg(e);$("#wgo").disabled=false}}};
+
+/* ================= OVERVIEW ================= */
+function kpiHtml(s){
+  const K=[["total",s.total,"var(--p)","all"],["acc",s.acc,"var(--acc)","acc"],["sub",s.sub,"var(--sub)","sub"],["ret",s.ret,"var(--ret)","ret"],["out",s.req,"var(--req)","req"],["late",s.late,"#b91c1c","late"],["poc",s.poc+"%","var(--pd)","all"]];
+  return `<div class="kpis">${K.map(([l,v,c,f])=>`<div class="card kpi" style="--c:${c}" data-f="${f}"><div class="l">${T(l)}</div><div class="v">${v}</div><div class="s">${l==="poc"?(s.done+" / "+s.total):l==="total"?(s.na+" "+T("na")):pct(typeof v==="number"?v:0,s.total)}</div></div>`).join("")}</div>`}
+function pct(a,b){return b?Math.round(a/b*100)+"%":"0%"}
+function bindKpi(){document.querySelectorAll(".kpi").forEach(k=>k.onclick=()=>{const f=k.dataset.f;UI.late=f==="late";UI.area="all";
+  if(R==="aud"){UI.st=f==="late"?"all":f;UI.tab="req"}else{UI.st="all";UI.tab={acc:"done",na:"done",sub:"rev"}[f]||"todo"}render()})}
+function areaBars(list){return AREAS.map(a=>{const its=list.filter(i=>i.area===a[0]);if(!its.length)return"";const s=stats(its),t=s.total||1;
+  return `<div class="bar" data-a="${a[0]}"><span>${a[3]} ${esc(LANG==="ar"?a[1]:a[2])}</span><span class="trk"><i style="width:${s.acc/t*100}%;background:var(--acc)"></i><i style="width:${s.na/t*100}%;background:#cbd5e1"></i><i style="width:${s.sub/t*100}%;background:var(--sub)"></i><i style="width:${s.ret/t*100}%;background:var(--ret)"></i></span><b>${s.poc}%</b></div>`}).join("")}
+function vOverview(){
+  const L=itemsInc(),s=stats(L),inbox=L.filter(i=>i.st==="sub").sort((a,b)=>b.upd-a.upd),feed=D.msgs.slice(-12).reverse();
+  return kpiHtml(s)+`<div class="two"><div class="card pad"><h2 class="sec">📊 ${T("byArea")}</h2>${areaBars(L)}</div>
+  <div class="grid"><div class="card pad inbox"><h2 class="sec">📥 ${T("inbox")} ${inbox.length?`<span class="badge">${inbox.length}</span>`:""}</h2>${inbox.length?inbox.slice(0,8).map(i=>`<div class="it" data-o="${i.id}"><span class="code">${i.code}</span><div style="flex:1"><div>${esc(itxt(i))}</div><div class="sm mu">📎 ${filesOf(i.id).length} · ${i.upd?fmtTs(i.upd):""}${i.naReq?" · "+T("na"):""}</div></div></div>`).join(""):`<div class="empty">${T("nothing")}</div>`}</div>
+  <div class="card pad feed"><h2 class="sec">🕘 ${T("feed")}</h2>${feed.length?feed.map(feedRow).join(""):`<div class="empty">${T("nothing")}</div>`}</div></div></div>`;
+}
+function feedRow(m){const it=m.item?D.items.find(i=>i.id===m.item):null;
+  return `<div class="it" data-o="${m.item||""}" data-g="${m.item?"":"1"}"><span class="av ${m.by}">${m.by==="aud"?(LANG==="ar"?"م":"A"):(LANG==="ar"?"ع":"C")}</span><div style="flex:1"><div class="sm"><b>${m.by==="aud"?T("auditor"):esc(D.eng.client||T("client"))}</b> · ${it?`<span class="code">${it.code}</span>`:T("general")} <span class="mu">· ${fmtTs(m.at)}</span></div><div class="sm">${esc(sysText(m)).slice(0,140)}</div></div></div>`}
+BIND.ov=()=>{bindKpi();bindOpen();document.querySelectorAll(".bar").forEach(b=>b.onclick=()=>{UI.area=b.dataset.a;UI.st="all";UI.late=false;UI.tab="req";render()})};
+function bindOpen(){document.querySelectorAll("[data-o]").forEach(e=>e.onclick=()=>{if(e.dataset.g){UI.tab="chat";render();return}if(e.dataset.o)openItem(e.dataset.o)})}
+
+/* ================= LIST ================= */
+function vList(){
+  let L=itemsInc();
+  if(R==="cli"){const m={todo:["req","ret"],rev:["sub"],done:["acc","na"]}[UI.tab];if(m)L=L.filter(i=>m.includes(i.st))}
+  const chips=R==="aud"?["all","req","sub","ret","acc","na"]:[];
+  let flt=L.filter(i=>(UI.st==="all"||i.st===UI.st)&&(UI.area==="all"||i.area===UI.area)&&(!UI.late||isLate(i))&&(!UI.q||(i.code+" "+itxt(i,"ar")+" "+itxt(i,"en")).toLowerCase().includes(UI.q)));
+  if(R==="cli")flt.sort((a,b)=>(a.st==="ret"?0:1)-(b.st==="ret"?0:1));
+  let h=`<div class="card tools"><input type="search" id="q" placeholder="🔎 ${T("search")}" value="${esc(UI.q)}">
+   <select id="fa"><option value="all">${T("allAreas")}</option>${AREAS.filter(a=>L.some(i=>i.area===a[0])).map(a=>`<option value="${a[0]}"${UI.area===a[0]?" selected":""}>${a[3]} ${esc(LANG==="ar"?a[1]:a[2])}</option>`).join("")}</select>
+   ${chips.map(c=>`<button class="fchip${UI.st===c&&!UI.late?" on":""}" data-s="${c}">${c==="all"?T("all"):T(c)} <b>${c==="all"?L.length:L.filter(i=>i.st===c).length}</b></button>`).join("")}
+   <button class="fchip${UI.late?" on":""}" id="fl">⏰ ${T("onlyLate")} <b>${L.filter(isLate).length}</b></button></div>`;
+  if(!flt.length)return h+`<div class="card empty">${T("nothing")}</div>`;
+  if(R==="cli"&&UI.tab==="todo"){const rt=flt.filter(i=>i.st==="ret");if(rt.length){h+=`<section class="card area" style="border-color:#fca5a5"><div class="ah" style="background:#fef2f2"><h3 style="color:var(--ret)">↩ ${T("ret")} (${rt.length})</h3></div><div class="rows">${rt.map(rowHtml).join("")}</div></section>`;flt=flt.filter(i=>i.st!=="ret")}}
+  AREAS.forEach(a=>{const its=flt.filter(i=>i.area===a[0]);if(!its.length)return;const s=stats(L.filter(i=>i.area===a[0])),t=s.total||1;
+    h+=`<section class="card area${UI.closed[a[0]]?" closed":""}" data-ar="${a[0]}"><div class="ah"><h3>${a[3]} ${esc(LANG==="ar"?a[1]:a[2])} <span class="mu sm">(${its.length})</span></h3>
+    <span class="trk"><i style="width:${s.acc/t*100}%;background:var(--acc)"></i><i style="width:${s.na/t*100}%;background:#cbd5e1"></i><i style="width:${s.sub/t*100}%;background:var(--sub)"></i><i style="width:${s.ret/t*100}%;background:var(--ret)"></i></span><b class="sm">${s.poc}%</b></div><div class="rows">${its.map(rowHtml).join("")}</div></section>`});
+  return h;
+}
+function rowHtml(i){const u=unread(i.id),fc=filesOf(i.id).length,du=dueOf(i);
+  return `<div class="row" data-o="${i.id}"><span class="code">${i.code}</span><div><div class="t">${esc(itxt(i))}</div>${i.tpl?`<span class="tplmark">📄 ${T("tpl")}</span> `:""}${i.pr==="high"?`<span class="hi">● ${T("high")}</span>`:""}</div>
+  <span class="c3">${stChip(i.st)}</span><span class="c4 due${isLate(i)?" late":""}">${du?fmtISO(du):"—"}</span><span class="c5 meta">${fc?`📎${fc}`:""}${u?`<span class="badge">💬${u}</span>`:""}</span></div>`}
+function bindList(){
+  const q=$("#q");if(q){q.oninput=e=>{UI.q=e.target.value.trim().toLowerCase();const p=q.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(p,p)}}
+  $("#fa")&&($("#fa").onchange=e=>{UI.area=e.target.value;render()});
+  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{UI.st=b.dataset.s;UI.late=false;render()});
+  $("#fl")&&($("#fl").onclick=()=>{UI.late=!UI.late;render()});
+  document.querySelectorAll(".ah").forEach(h=>h.onclick=()=>{const a=h.parentElement.dataset.ar;if(!a)return;UI.closed[a]=!UI.closed[a];h.parentElement.classList.toggle("closed")});
+  bindOpen();
+}
+BIND.req=BIND.todo=BIND.rev=BIND.done=bindList;
+
+/* ================= CLIENT HOME ================= */
+function vHome(){
+  const L=itemsInc(),s=stats(L),due=D.eng.due,left=due?Math.ceil((new Date(due+"T23:59:59")-new Date())/864e5):null;
+  const c=2*Math.PI*52,off=c*(1-s.poc/100);
+  const todo=L.filter(i=>i.st==="req"||i.st==="ret").sort((a,b)=>(a.st==="ret"?0:1)-(b.st==="ret"?0:1)||(a.pr==="high"?0:1)-(b.pr==="high"?0:1));
+  return `<div class="card hero"><svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e0f2fe" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="#0284c7" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="24" font-weight="800" fill="#075985">${s.poc}%</text></svg>
+  <div><h1>${T("hello")} ${esc(D.eng.contact||D.eng.client)}</h1><div class="mu">${T("heroT")} <b>${due?fmtISO(due):"—"}</b>${left!==null?` · <b style="color:${left<0?"var(--ret)":"var(--pd)"}">${Math.abs(left)} ${left<0?T("overdue"):T("daysLeft")}</b>`:""}</div>
+  <div class="steps"><span class="step">${T("how1")}</span><span class="step">${T("how2")}</span><span class="step">${T("how3")}</span></div></div><div></div></div>`+kpiHtml(s)+
+  `<div class="two"><div class="card pad inbox"><h2 class="sec">📝 ${T("startTodo")} <span class="badge">${todo.length}</span></h2>${todo.length?todo.slice(0,10).map(i=>`<div class="it" data-o="${i.id}"><span class="code">${i.code}</span><div style="flex:1"><div>${esc(itxt(i))}</div><div class="sm">${stChip(i.st)} ${i.tpl?`<span class="tplmark">📄 ${T("tpl")}</span>`:""} <span class="due${isLate(i)?" late":""}">${fmtISO(dueOf(i))}</span></div></div></div>`).join(""):`<div class="empty">🎉 ${T("nothing")}</div>`}</div>
+  <div class="grid"><div class="card pad"><h2 class="sec">📊 ${T("byArea")}</h2>${areaBars(L)}</div><div class="card pad feed"><h2 class="sec">🕘 ${T("feed")}</h2>${D.msgs.filter(m=>m.t!=="issue").slice(-6).reverse().map(feedRow).join("")||`<div class="empty">${T("nothing")}</div>`}</div></div></div>`;
+}
+BIND.home=()=>{bindKpi();bindOpen();document.querySelectorAll(".bar").forEach(b=>b.onclick=()=>{UI.area=b.dataset.a;UI.tab="todo";render()})};
+
+/* ================= TEMPLATES ================= */
+function vTpl(){
+  const used=itemsInc().filter(i=>i.tpl);let h="";
+  if(R==="aud"){h+=`<div class="card pad" style="margin-bottom:14px"><h2 class="sec">⚙️ ${T("tplAdmin")}</h2><div class="mu sm" style="margin-bottom:8px">${T("tplAdminH")}</div>
+    ${Object.entries(TPL).map(([k,t])=>`<div class="tplrow"><span>📘</span><span class="n"><b>${esc(t[LANG])}</b><br><span class="sm mu">${TPLS[k]?esc(TPLS[k]):t.f}</span></span>${TPLS[k]?`<span class="chip st-acc">${T("uploaded")}</span>`:`<span class="chip st-ret">${T("missing")}</span>`}<button class="lnk" data-tu="${k}">${TPLS[k]?T("replace"):"⬆"}</button></div>`).join("")}
+    <div class="mrow"><button class="btn p" id="tAll">${T("upAll")}</button></div></div>`}
+  h+=`<div class="card pad" style="margin-bottom:14px"><h2 class="sec">📄 ${T("tplLib")}</h2><div class="mu sm">${T("tplHint")}</div></div><div class="tcards">`+
+   Object.entries(TPL).filter(([k])=>TPLS[k]&&(R==="aud"||used.some(i=>i.tpl===k))).map(([k,t])=>{const its=used.filter(i=>i.tpl===k);
+   return `<div class="card tcard"><div class="ico">📘</div><b>${esc(t[LANG])}</b><div class="sm mu">${esc(t[LANG==="ar"?"en":"ar"])}</div>
+   <div class="sm">${its.map(i=>`<span class="code" style="cursor:pointer" data-o="${i.id}">${i.code}</span>`).join(" ")||"—"}</div><button class="btn s" data-t="${k}">⬇ ${T("dl")} (.docx)</button></div>`}).join("")+`</div>`;
+  return h;
+}
+BIND.tpl=()=>{bindOpen();document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>dlTpl(b.dataset.t));
+  document.querySelectorAll("[data-tu]").forEach(b=>b.onclick=()=>{$("#fTpl").dataset.key=b.dataset.tu;$("#fTpl").multiple=false;$("#fTpl").click()});
+  $("#tAll")&&($("#tAll").onclick=()=>{$("#fTpl").dataset.key="";$("#fTpl").multiple=true;$("#fTpl").click()})};
+$("#fTpl").onchange=async e=>{const fs=[...e.target.files],key=e.target.dataset.key,keys=Object.keys(TPL);e.target.value="";let n=0;
+  for(const f of fs){let k=key;if(!k){const m=f.name.match(/^0?([1-9])/);k=m?keys[+m[1]-1]:null}if(!k)continue;
+    try{toast(T("uploading")+" "+f.name);await api("apiTplPut",AUTH(),k,f.name,await readB64(f));n++}catch(err){toast(errMsg(err))}}
+  TPLS=await api("apiTplList",AUTH());toast("✓ "+n);render()};
+async function dlTpl(k){try{const r=await api("apiTplGet",AUTH(),k);download(new Blob([b64ToBytes(r.b64)],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}),r.name||TPL[k].f)}catch(e){toast(errMsg(e))}}
+
+/* ================= CHAT ================= */
+function chatHtml(key){
+  const ms=msgsOf(key==="gen"?null:key).filter(m=>!(R==="cli"&&m.t==="issue"));
+  return `<div class="chat" id="chat">${ms.length?ms.map(m=>{
+    if(m.t!=="msg"){const cls=m.t==="accept"||m.t==="na"?"acc":m.t==="return"?"ret":m.t==="submit"||m.t==="na_req"?"sub":"";return `<div class="msg sys ${cls}">${esc(sysText(m))}<div class="sm mu">${m.by==="aud"?T("auditor"):T("client")} · ${fmtTs(m.at)}</div></div>`}
+    return `<div class="msg ${m.by===R?"me":"th"}"><div class="w">${m.by===R?T("you"):m.by==="aud"?T("auditor"):esc(D.eng.client||T("client"))} · ${fmtTs(m.at)}</div>${esc(m.txt)}</div>`}).join(""):`<div class="empty sm">${T("nothing")}</div>`}</div>
+  <div class="cbox"><textarea id="ct" placeholder="${T("typeMsg")}"></textarea><button class="btn p" id="cs">${T("send")}</button></div>`;
+}
+function bindChat(key){const ch=$("#chat");if(ch)ch.scrollTop=ch.scrollHeight;
+  const send=async()=>{const v=$("#ct").value.trim();if(!v)return;$("#ct").value="";$("#cs").disabled=true;await act(key==="gen"?null:key,"msg",v);setTimeout(()=>$("#ct")&&$("#ct").focus(),30)};
+  $("#cs").onclick=send;$("#ct").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}};markSeen(key)}
+function vChat(){return `<div class="card pad" style="max-width:860px;margin:auto"><h2 class="sec">💬 ${T("tChat")}</h2>${chatHtml("gen")}</div>`}
+BIND.chat=()=>{bindChat("gen");setTimeout(()=>{const n=$("#tabs .tab.on .badge");n&&n.remove()},10)};
+
+/* ================= SETUP (auditor) ================= */
+function vSetup(){
+  const e=D.eng;
+  let h=`<div class="card pad" style="margin-bottom:14px;border-top:4px solid var(--p)"><h2 class="sec">🔗 ${T("clientLink")}</h2><div class="mu sm" style="margin-bottom:8px">${T("linkHint")}</div>
+   <div class="linkbox"><input id="lnk" readonly value="${esc(LINK)}"><button class="btn p" id="lcp">${T("copy")}</button><button class="btn s" id="lml">${T("sendLink")}</button></div>
+   ${e.sentAt?`<div class="sm mu" style="margin-top:6px">✉ ${fmtTs(e.sentAt)}</div>`:""}
+   <div class="mrow" style="justify-content:flex-start"><button class="lnk" id="lnw">${T("newLink")}</button><button class="lnk d" id="larc">${D.archived?T("unarchive"):T("archive")}</button></div></div>
+  <div class="card pad" style="margin-bottom:14px"><h2 class="sec">🧾 ${T("setEng")}</h2><div class="fgrid">
+   ${fld("client",T("cName"),e.client)}${fld("ye",T("fy"),e.ye,"date")}${fld("due",T("dueAll"),e.due,"date")}${fld("contact",T("cContact"),e.contact)}${fld("cEmail",T("cEmail"),e.cEmail,"email")}
+   ${fld("team",T("team"),e.team)}${fld("aEmail",T("aEmail"),e.aEmail,"email")}${fld("firm",T("firm"),e.firm)}</div>
+   <label class="toggle"><input type="checkbox" id="nA" ${e.notifyAud!==false?"checked":""}> ${T("notifyAud")}</label><label class="toggle"><input type="checkbox" id="nC" ${e.notifyCli!==false?"checked":""}> ${T("notifyCli")}</label></div>
+   <div class="card pad lib"><h2 class="sec">📋 ${T("setLib")}</h2><div class="mu sm" style="margin-bottom:10px">${T("setLibH")}</div>`;
+  AREAS.forEach(a=>{const its=D.items.filter(i=>i.area===a[0]);if(!its.length)return;
+    h+=`<div style="margin:14px 0 4px;font-weight:800;color:var(--pd);display:flex;gap:8px;align-items:center">${a[3]} ${esc(LANG==="ar"?a[1]:a[2])} <label class="sm mu" style="font-weight:400"><input type="checkbox" data-aa="${a[0]}" ${its.every(i=>i.inc)?"checked":""}> ${T("all")}</label></div>`;
+    its.forEach(i=>{h+=`<div class="lr${i.inc?"":" off"}" data-id="${i.id}"><input type="checkbox" data-k="inc" ${i.inc?"checked":""}><span class="code">${i.code}</span><span>${esc(itxt(i))} ${i.tpl?`<span class="tplmark">📄</span>`:""} ${i.st!=="req"?stChip(i.st):""}</span>
+     <select data-k="pr"><option value="normal"${i.pr==="normal"?" selected":""}>${T("normal")}</option><option value="high"${i.pr==="high"?" selected":""}>${T("high")}</option></select>
+     <input type="date" data-k="due" value="${i.due||""}" title="${T("due")}">${i.custom&&i.st==="req"?`<button class="lnk d" data-del="${i.id}">✕</button>`:"<span></span>"}</div>`})});
+  h+=`<div class="blk" style="margin-top:16px"><h4>${T("addItem")}</h4><div class="fgrid"><div class="fld"><label>${T("area")}</label><select id="na">${AREAS.map(a=>`<option value="${a[0]}">${a[3]} ${esc(LANG==="ar"?a[1]:a[2])}</option>`).join("")}</select></div>
+   <div class="fld"><label>${T("textAr")}</label><input id="nar"></div><div class="fld"><label>${T("textEn")}</label><input id="nen" dir="ltr"></div>
+   <div class="fld"><label>${T("tpl")}</label><select id="nt"><option value="">${T("noTpl")}</option>${Object.entries(TPL).map(([k,t])=>`<option value="${k}">${esc(t[LANG])}</option>`).join("")}</select></div></div>
+   <div class="mrow"><button class="btn p" id="nadd">${T("add")}</button></div></div></div>`;
+  return h;
+}
+BIND.set=()=>{
+  $("#lcp").onclick=()=>copyText(LINK);$("#lnk").onclick=e=>e.target.select();
+  $("#lml").onclick=async()=>{if(!D.eng.cEmail){toast(T("cEmail")+" ✱");return}try{await api("apiSendLink",AUTH(),D.id,"");toast(T("sentOk"));refresh(true)}catch(e){toast(errMsg(e))}};
+  $("#lnw").onclick=()=>confirmBox(T("newLinkQ"),async()=>{try{await api("apiNewToken",AUTH(),D.id);await refresh(true)}catch(e){toast(errMsg(e))}});
+  $("#larc").onclick=async()=>{try{await api("apiArchive",AUTH(),D.id,!D.archived);await refresh(true)}catch(e){toast(errMsg(e))}};
+  ["client","ye","due","contact","cEmail","team","aEmail","firm"].forEach(k=>$("#w_"+k).onchange=async e=>{const o={};o[k]=e.target.value.trim();try{await api("apiSaveEng",AUTH(),D.id,o);toast(T("saved"));refresh(true)}catch(x){toast(errMsg(x))}});
+  $("#nA").onchange=e=>api("apiSaveEng",AUTH(),D.id,{notifyAud:e.target.checked}).then(()=>toast(T("saved")));
+  $("#nC").onchange=e=>api("apiSaveEng",AUTH(),D.id,{notifyCli:e.target.checked}).then(()=>toast(T("saved")));
+  document.querySelectorAll(".lr").forEach(r=>r.querySelectorAll("[data-k]").forEach(c=>c.onchange=async()=>{const p={id:r.dataset.id};p[c.dataset.k]=c.type==="checkbox"?c.checked:c.value;
+    if(c.dataset.k==="inc")r.classList.toggle("off",!c.checked);try{await api("apiSaveItems",AUTH(),D.id,{upd:[p]});refresh(true)}catch(e){toast(errMsg(e))}}));
+  document.querySelectorAll("[data-aa]").forEach(c=>c.onchange=async()=>{const upd=D.items.filter(i=>i.area===c.dataset.aa).map(i=>({id:i.id,inc:c.checked}));await api("apiSaveItems",AUTH(),D.id,{upd});refresh(true)});
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{await api("apiSaveItems",AUTH(),D.id,{del:[b.dataset.del]});refresh(true)});
+  $("#nadd").onclick=async()=>{const ar=$("#nar").value.trim(),en=$("#nen").value.trim();if(!ar&&!en)return;const a=$("#na").value;
+    const n=D.items.filter(i=>i.area===a).length+1,code=a+"-"+String(n).padStart(2,"0")+"X";
+    await api("apiSaveItems",AUTH(),D.id,{add:[{id:"c"+Date.now().toString(36),code,area:a,ar:ar||en,en:en||ar,tpl:$("#nt").value,pr:"normal",due:"",inc:true}]});toast(T("saved"));refresh(true)};
+};
+
+/* ================= DRAWER ================= */
+function openItem(id){UI.open=id;renderDrawer();$("#ov").classList.add("show");$("#drawer").classList.add("show")}
+function closeDrawer(){UI.open=null;$("#ov").classList.remove("show");$("#drawer").classList.remove("show");render()}
+$("#ov").onclick=closeDrawer;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#modal").classList.contains("show"))closeModal();else if(UI.open)closeDrawer()}});
+function renderDrawer(){
+  const it=D.items.find(i=>i.id===UI.open);if(!it||(R==="cli"&&!it.inc)){UI.open=null;$("#ov").classList.remove("show");$("#drawer").classList.remove("show");return}
+  const keepCt=$("#drawer #ct")?$("#drawer #ct").value:"",foc=document.activeElement&&document.activeElement.id==="ct";
+  const fs=filesOf(it.id),locked=it.st==="acc"||it.st==="na",t=it.tpl&&TPL[it.tpl]&&TPLS[it.tpl]?TPL[it.tpl]:null;
+  let acts="";
+  if(R==="cli"){if(it.st==="req"||it.st==="ret")acts=`<button class="btn p" id="aSub">${T("submit")}</button><button class="btn o" id="aNa">${T("naBtn")}</button>`}
+  else{if(it.st==="sub")acts=`<button class="btn g" id="aAcc">${T("accept")}</button><button class="btn r" id="aRet">${T("ret_")}</button>`;
+    if(it.st!=="sub"&&it.st!=="req")acts+=`<button class="btn o" id="aReo">${T("reopen")}</button>`;if(it.st!=="na")acts+=`<button class="btn o" id="aNaA">${T("markNa")}</button>`;
+    if(it.st==="req"||it.st==="ret")acts=`<button class="btn g" id="aAcc">${T("accept")}</button>`+acts}
+  $("#drawer").innerHTML=`<div class="dh"><button class="x" id="dx">✕</button><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="code">${it.code}</span>${stChip(it.st)}${it.pr==="high"?`<span class="hi">● ${T("high")}</span>`:""}<span class="sm mu">${aIcon(it.area)} ${esc(aName(it.area))}</span></div>
+   <h3>${esc(itxt(it))}</h3><div class="sm mu">${esc(itxt(it,LANG==="ar"?"en":"ar"))}</div><div class="sm" style="margin-top:6px">📅 ${T("due")}: <b class="due${isLate(it)?" late":""}">${fmtISO(dueOf(it))}</b></div></div>
+   <div class="db">
+   ${t?`<div class="blk tplbox"><h4>📄 ${T("tplH")}</h4><div class="file"><span class="ic">📘</span><span class="n"><b>${esc(t[LANG])}</b><br><span class="sm mu">${esc(TPLS[it.tpl])}</span></span><button class="btn s" id="dTpl">⬇ ${T("dl")}</button></div><div class="sm mu">${T("tplHint")}</div></div>`:""}
+   <div class="blk"><h4>📎 ${T("attH")} (${fs.length})</h4>${fs.length?fs.map(f=>`<div class="file"><span class="ic">${fileIcon(f.name)}</span><span class="n">${esc(f.name)}<br><span class="sm mu">${kb(f.size)} · ${f.by==="aud"?T("byAud"):T("byCli")} · ${fmtTs(f.at)}</span></span><button class="lnk" data-fd="${f.id}" title="${T("dl")}">⬇</button>${R==="aud"&&f.driveId?`<a class="lnk" target="_blank" href="https://drive.google.com/file/d/${encodeURIComponent(f.driveId)}/view" title="${T("openDriveF")}">↗</a>`:""}${(f.by===R||R==="aud")&&!locked?`<button class="lnk d" data-fx="${f.id}">✕</button>`:""}</div>`).join(""):`<div class="sm mu">${T("noFiles")}</div>`}
+   ${!locked?`<div class="drop" id="drop">${T("drop")}</div>`:""}</div>
+   <div class="blk"><h4>💬 ${T("chatH")}</h4>${chatHtml(it.id)}</div></div>
+   ${acts?`<div class="df">${acts}</div>`:""}`;
+  $("#dx").onclick=closeDrawer;
+  t&&($("#dTpl").onclick=()=>dlTpl(it.tpl));
+  document.querySelectorAll("[data-fd]").forEach(b=>b.onclick=async()=>{try{const r=await api("apiDownload",AUTH(),D.id,b.dataset.fd);download(new Blob([b64ToBytes(r.b64)],{type:r.mime||"application/octet-stream"}),r.name)}catch(e){toast(errMsg(e))}});
+  document.querySelectorAll("[data-fx]").forEach(b=>b.onclick=()=>confirmBox(T("delQ"),async()=>{try{await api("apiDelFile",AUTH(),D.id,b.dataset.fx);await refresh(true)}catch(e){toast(errMsg(e))}}));
+  const dr=$("#drop");if(dr){dr.onclick=()=>{$("#fUp").dataset.item=it.id;$("#fUp").click()};
+    dr.ondragover=e=>{e.preventDefault();dr.classList.add("dg")};dr.ondragleave=()=>dr.classList.remove("dg");
+    dr.ondrop=e=>{e.preventDefault();dr.classList.remove("dg");addFiles(it.id,e.dataTransfer.files)}}
+  bindChat(it.id);
+  if(keepCt){$("#drawer #ct").value=keepCt;if(foc)$("#drawer #ct").focus()}
+  const on=(id,fn)=>{const b=$("#"+id);b&&(b.onclick=fn)};
+  on("aSub",()=>{if(!filesOf(it.id).some(f=>f.by==="cli")&&!msgsOf(it.id).some(m=>m.by==="cli"&&m.t==="msg")){toast(T("needFile"));return}act(it.id,"submit")});
+  on("aNa",()=>ask(T("naQ"),"",v=>act(it.id,"na_req",v)));
+  on("aAcc",()=>act(it.id,"accept"));
+  on("aRet",()=>ask(T("retQ"),"",v=>act(it.id,"return",v)));
+  on("aReo",()=>act(it.id,"reopen"));
+  on("aNaA",()=>ask(T("markNa"),"",v=>act(it.id,"na",v),false));
+}
+$("#fUp").onchange=e=>{addFiles(e.target.dataset.item,e.target.files);e.target.value=""};
+async function addFiles(item,list){
+  const arr=[...list];if(!arr.length)return;
+  for(const f of arr){if(f.size>40*1048576){toast(T("tooBig")+": "+f.name);continue}
+    const dr=$("#drop");if(dr)dr.innerHTML=`<span class="spin"></span> ${T("uploading")}: ${esc(f.name)}`;
+    try{await api("apiUpload",AUTH(),D.id,item,f.name,f.type||"application/octet-stream",await readB64(f))}catch(e){toast(errMsg(e)+" — "+f.name)}}
+  await refresh(true);
+}
+
+/* ================= ACTIONS ================= */
+const ACT={
+ back(){clearInterval(POLL);UI.open=null;$("#ov").classList.remove("show");$("#drawer").classList.remove("show");loadList()},
+ link(){UI.tab="set";render();window.scrollTo(0,0)},
+ drive(){window.open(FOLDER,"_blank")},
+ xls(){buildXlsx()},
+ async zip(){const fs=D.files.filter(f=>!f.del);if(!fs.length){toast(T("noFiles"));return}
+   const ents=[];for(const f of fs){try{toast(T("dl")+" "+(ents.length+1)+"/"+fs.length);const r=await api("apiDownload",AUTH(),D.id,f.id);const it=D.items.find(i=>i.id===f.item);ents.push({name:(it?it.code:"GEN")+"/"+f.name,data:b64ToBytes(r.b64)})}catch(e){}}
+   const seen={};ents.forEach(e=>{if(seen[e.name]){const p=e.name.lastIndexOf(".");e.name=p>0?e.name.slice(0,p)+"_"+(++seen[e.name])+e.name.slice(p):e.name+"_"+(++seen[e.name])}else seen[e.name]=1});
+   download(new Blob([zip(ents)],{type:"application/zip"}),`${safeName(D.eng.client)} - Attachments - ${stamp()}.zip`)}
+};
+/* ================= ZIP (store) ================= */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zip(entries){
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  const d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1))&0xFFFF,dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate())&0xFFFF;
+  entries.forEach(e=>{const nm=enc.encode(e.name),data=typeof e.data==="string"?enc.encode(e.data):e.data,crc=crc32(data);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,dt,true);h.setUint16(12,dd,true);
+    h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),nm,data);
+    const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,dt,true);c.setUint16(14,dd,true);
+    c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cd.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+data.length});
+  const cdl=cd.reduce((s,p)=>s+p.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,entries.length,true);e.setUint16(10,entries.length,true);e.setUint32(12,cdl,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,new Uint8Array(e.buffer)]);
+}
+
+/* ================= XLSX ================= */
+function xe(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,"")}
+function colL(n){let s="";n++;while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+/* style ids: 0 def,1 head,2 cell,3 title,4 sub,5 acc,6 sub(st),7 ret,8 req,9 na,10 band,11 pct,12 num,13 label,14 credit */
+const STY={acc:5,sub:6,ret:7,req:8,na:9};
+function sheetXml(rows,opt){
+  // rows: array of arrays of {v,s,n} or primitives; opt: {cols:[w..], rtl, freeze, filter:"A5:H5", merges:[]}
+  let x=`<\u003Fxml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"${opt.rtl?' rightToLeft="1"':""} showGridLines="0">${opt.freeze?`<pane ySplit="${opt.freeze}" topLeftCell="A${opt.freeze+1}" activePane="bottomLeft" state="frozen"/>`:""}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${opt.cols.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>`;
+  rows.forEach((r,ri)=>{const ht=r.ht?` ht="${r.ht}" customHeight="1"`:"";const cells=r.c||r;
+    x+=`<row r="${ri+1}"${ht}>`;cells.forEach((c,ci)=>{if(c==null)return;const o=typeof c==="object"?c:{v:c};const ref=colL(ci)+(ri+1),s=o.s!=null?` s="${o.s}"`:"";
+      if(typeof o.v==="number")x+=`<c r="${ref}"${s}><v>${o.v}</v></c>`;else x+=`<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${xe(o.v)}</t></is></c>`});x+=`</row>`});
+  x+=`</sheetData>`;if(opt.filter)x+=`<autoFilter ref="${opt.filter}"/>`;if(opt.merges&&opt.merges.length)x+=`<mergeCells count="${opt.merges.length}">${opt.merges.map(m=>`<mergeCell ref="${m}"/>`).join("")}</mergeCells>`;
+  x+=`<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToHeight="0" fitToWidth="1"/></worksheet>`;return x;
+}
+const STYLES=`<\u003Fxml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0%"/></numFmts>
+<fonts count="10"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="16"/><color rgb="FF075985"/><name val="Calibri"/></font><font><sz val="10"/><color rgb="FF64748B"/><name val="Calibri"/></font>
+<font><b/><sz val="11"/><color rgb="FF15803D"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFB45309"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFB91C1C"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF0369A1"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF475569"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>
+<fills count="9"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0284C7"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCFCE7"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFEF3C7"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFEE2E2"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE0F2FE"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF1F5F9"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF0F9FF"/></patternFill></fill></fills>
+<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFCBD5E1"/></left><right style="thin"><color rgb="FFCBD5E1"/></right><top style="thin"><color rgb="FFCBD5E1"/></top><bottom style="thin"><color rgb="FFCBD5E1"/></bottom><diagonal/></border></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="15">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
+<xf numFmtId="0" fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" applyFont="1"/>
+<xf numFmtId="0" fontId="3" fillId="0" borderId="0" applyFont="1"/>
+<xf numFmtId="0" fontId="4" fillId="3" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>
+<xf numFmtId="0" fontId="5" fillId="4" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>
+<xf numFmtId="0" fontId="6" fillId="5" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>
+<xf numFmtId="0" fontId="7" fillId="6" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>
+<xf numFmtId="0" fontId="8" fillId="7" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>
+<xf numFmtId="0" fontId="7" fillId="6" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
+<xf numFmtId="164" fontId="9" fillId="0" borderId="1" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>
+<xf numFmtId="0" fontId="9" fillId="8" borderId="1" applyFont="1" applyFill="1" applyBorder="1"/>
+<xf numFmtId="0" fontId="7" fillId="0" borderId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+function buildXlsx(){
+  const l=LANG,rtl=l==="ar",L=itemsInc(),s=stats(L),e=D.eng,cr=creditText(l);
+  const H=x=>({v:x,s:1}),C=x=>({v:x,s:2}),N=x=>({v:x,s:12}),P=x=>({v:x,s:11});
+  // Sheet 1 summary
+  const r1=[[{v:T("app")+" — "+e.client,s:3}],[{v:(rtl?"السنة المالية المنتهية في ":"Year ended ")+fmtD(yeD(),l),s:4}],[{v:`${T("dueAll")}: ${fmtISO(e.due,l)}   |   ${T("lastUpd")}: ${fmtTs(now(),l)}`,s:4}],[],
+   [H(T("total")),H(T("acc")),H(T("sub")),H(T("ret")),H(T("out")),H(T("na")),H(T("late")),H(T("poc"))],
+   {c:[N(s.total),{v:s.acc,s:5},{v:s.sub,s:6},{v:s.ret,s:7},{v:s.req,s:8},{v:s.na,s:9},{v:s.late,s:7},P(s.poc/100)],ht:24},[],
+   [H(T("area")),H(T("total")),H(T("acc")),H(T("sub")),H(T("ret")),H(T("out")),H(T("na")),H(T("poc"))]];
+  AREAS.forEach(a=>{const its=L.filter(i=>i.area===a[0]);if(!its.length)return;const x=stats(its);r1.push([{v:(rtl?a[1]:a[2]),s:13},N(x.total),{v:x.acc,s:5},{v:x.sub,s:6},{v:x.ret,s:7},{v:x.req,s:8},{v:x.na,s:9},P(x.poc/100)])});
+  r1.push([{v:rtl?"الإجمالي":"Total",s:10},{v:s.total,s:10},{v:s.acc,s:10},{v:s.sub,s:10},{v:s.ret,s:10},{v:s.req,s:10},{v:s.na,s:10},P(s.poc/100)],[],[{v:cr,s:14}]);
+  // Sheet 2 requirements
+  const r2=[[{v:T("app")+" — "+e.client,s:3}],[{v:(rtl?"السنة المالية المنتهية في ":"Year ended ")+fmtD(yeD(),l),s:4}],[],
+   [H(rtl?"الكود":"Code"),H(T("area")),H(rtl?"المتطلب":"Requirement"),H(T("prio")),H(T("due")),H(rtl?"الحالة":"Status"),H(T("files")),H(rtl?"آخر ملاحظة":"Last note"),H(T("lastUpd"))]];
+  AREAS.forEach(a=>{const its=L.filter(i=>i.area===a[0]);if(!its.length)return;
+    r2.push([{v:(rtl?a[1]:a[2]),s:10},{v:"",s:10},{v:"",s:10},{v:"",s:10},{v:"",s:10},{v:"",s:10},{v:"",s:10},{v:"",s:10},{v:"",s:10}]);
+    its.forEach(i=>{const lm=msgsOf(i.id).filter(m=>m.txt).slice(-1)[0];r2.push([N(i.code),C(rtl?a[1]:a[2]),C(itxt(i,l)+(i.tpl?`  [${TPL[i.tpl][l]}]`:"")),N(T(i.pr==="high"?"high":"normal")),{v:fmtISO(dueOf(i),l)+(isLate(i)?(rtl?" (متأخر)":" (overdue)"):""),s:isLate(i)?7:12},{v:T(i.st),s:STY[i.st]},N(filesOf(i.id).length),C(lm?((lm.by==="aud"?T("auditor"):T("client"))+": "+lm.txt):""),N(i.upd>1?fmtTs(i.upd,l):"")])})});
+  r2.push([],[{v:cr,s:14}]);
+  // Sheet 3 messages
+  const r3=[[H(rtl?"التاريخ":"Date"),H(rtl?"الكود":"Code"),H(rtl?"من":"From"),H(rtl?"النوع":"Type"),H(rtl?"الرسالة":"Message")]];
+  D.msgs.forEach(m=>{const it=D.items.find(i=>i.id===m.item);r3.push([N(fmtTs(m.at,l)),N(it?it.code:T("general")),C(m.by==="aud"?T("auditor"):T("client")),C(m.t==="msg"?(rtl?"رسالة":"Message"):sysText(m).split(" — ")[0]),C(m.txt)])});
+  // Sheet 4 files
+  const r4=[[H(rtl?"الكود":"Code"),H(rtl?"اسم الملف":"File name"),H(rtl?"الحجم":"Size"),H(rtl?"رُفع بواسطة":"Uploaded by"),H(rtl?"التاريخ":"Date")]];
+  D.files.filter(f=>!f.del).forEach(f=>{const it=D.items.find(i=>i.id===f.item);r4.push([N(it?it.code:"—"),C(f.name),N(kb(f.size)),C(f.by==="aud"?T("auditor"):T("client")),N(fmtTs(f.at,l))])});
+  const names=rtl?["الملخص","المتطلبات","المحادثات","المرفقات"]:["Summary","Requirements","Messages","Attachments"];
+  const sheets=[sheetXml(r1,{cols:[34,14,14,16,16,14,12,14],rtl,merges:["A1:H1","A2:H2","A3:H3"]}),
+    sheetXml(r2,{cols:[10,24,70,10,18,18,9,42,18],rtl,freeze:4,filter:`A4:I${r2.length-2}`,merges:["A1:I1","A2:I2"]}),
+    sheetXml(r3,{cols:[18,10,16,26,80],rtl,freeze:1,filter:`A1:E${Math.max(r3.length,2)}`}),
+    sheetXml(r4,{cols:[10,50,12,16,18],rtl,freeze:1,filter:`A1:E${Math.max(r4.length,2)}`})];
+  const files=[
+   {name:"[Content_Types].xml",data:`<\u003Fxml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`},
+   {name:"_rels/.rels",data:`<\u003Fxml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+   {name:"xl/workbook.xml",data:`<\u003Fxml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>${names.map((n,i)=>`<sheet name="${xe(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets><definedNames>${`<definedName name="_xlnm._FilterDatabase" localSheetId="1" hidden="1">'${xe(names[1])}'!$A$4:$I$${r2.length-2}</definedName>`}</definedNames></workbook>`},
+   {name:"xl/_rels/workbook.xml.rels",data:`<\u003Fxml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId99" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+   {name:"xl/styles.xml",data:STYLES},...sheets.map((x,i)=>({name:`xl/worksheets/sheet${i+1}.xml`,data:x}))];
+  download(new Blob([zip(files)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),`${safeName(e.client)} - ${rtl?"متطلبات المراجعة":"Audit Requirements"} - ${stamp()}.xlsx`);
+}
+
+
+/* ================= CREDIT (locked) ================= */
+const _CH="da73532997f701edeeb0d424ba595a557c68965d664701fceb33ced8b87537c6";
+const _CDEF={ar:"إعداد: إبراهيم العشري",en:"Prepared by: Ibrahim Elashry"};
+let CREDIT={..._CDEF};
+function creditText(l){return CREDIT[l||LANG]}
+async function loadCredit(){try{const c=JSON.parse(localStorage.getItem("iacPortal_cr"));if(c&&c.sig===await sha(_CH+"|"+c.ar+"|"+c.en))CREDIT={ar:c.ar,en:c.en}}catch(e){}paintCredit()}
+function paintCredit(){let f=$("#foot");if(!f){f=document.createElement("div");f.className="foot";f.id="foot";document.body.insertBefore(f,$("#ov"))}
+  let c=$("#credit");if(!c){f.insertAdjacentHTML("afterbegin",'<span id="credit" class="credit"></span> <button class="lockb" id="bLock">🔒</button>');c=$("#credit");$("#bLock").onclick=openLock}
+  if(c.textContent!==creditText())c.textContent=creditText();c.style.display="";f.style.display=""}
+new MutationObserver(()=>{const c=$("#credit"),f=$("#foot");if(!c||!f||c.textContent!==creditText()||getComputedStyle(c).display==="none"||getComputedStyle(f).display==="none"||getComputedStyle(c).visibility==="hidden")paintCredit()})
+ .observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["style","class","hidden"]});
+function openLock(){let ok=false;
+  modal(`<h3>🔒 ${LANG==="ar"?"تعديل بيانات الإعداد":"Edit credit"}</h3><div id="s1"><input type="password" id="lp" placeholder="${LANG==="ar"?"كلمة المرور":"Password"}"></div><div id="s2" class="hide"><input id="la" value="${esc(CREDIT.ar)}"><input id="le" dir="ltr" value="${esc(CREDIT.en)}"></div><div class="err" id="le_"></div><div class="mrow"><button class="btn o" id="mc">${T("cancel")}</button><button class="btn p" id="mo">${T("ok")}</button></div>`,b=>{
+   b.querySelector("#mc").onclick=closeModal;b.querySelector("#lp").focus();b.querySelector("#lp").onkeydown=e=>{if(e.key==="Enter")b.querySelector("#mo").click()};
+   b.querySelector("#mo").onclick=async()=>{if(!ok){if(await sha(b.querySelector("#lp").value)!==_CH){b.querySelector("#le_").textContent=LANG==="ar"?"كلمة المرور غير صحيحة":"Incorrect password";return}ok=true;b.querySelector("#s1").classList.add("hide");b.querySelector("#s2").classList.remove("hide");b.querySelector("#le_").textContent="";return}
+     const ar=b.querySelector("#la").value.trim()||_CDEF.ar,en=b.querySelector("#le").value.trim()||_CDEF.en;CREDIT={ar,en};try{localStorage.setItem("iacPortal_cr",JSON.stringify({ar,en,sig:await sha(_CH+"|"+ar+"|"+en)}))}catch(e){}closeModal();paintCredit()}})}
+$("#bLock").onclick=openLock;
+
+
+$("#bLang").onclick=()=>{LANG=LANG==="ar"?"en":"ar";try{localStorage.setItem("iacLang",LANG)}catch(e){}render()};
+boot();
+</script>
+</body>
+</html>
