@@ -258,7 +258,7 @@ en:{app:"Audit Requirements Portal",appS:"Exchange requirements and documents be
 const MON={ar:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
 
 
-Object.assign(I.ar,{how3:"③ تابع ملاحظات فريق المراجعة هنا",
+Object.assign(I.ar,{view:"عرض",how3:"③ تابع ملاحظات فريق المراجعة هنا",
  clients:"العملاء",newEng:"➕ عميل جديد",back:"→ كل العملاء",openDrive:"📁 فولدر Drive",clientLink:"رابط العميل",copy:"نسخ",copied:"تم النسخ",
  sendLink:"✉ إرسال الرابط للعميل بالبريد",sentOk:"تم إرسال الرابط إلى بريد العميل",newLink:"🔄 إنشاء رابط جديد (يلغي القديم)",newLinkQ:"سيتوقف الرابط الحالي عن العمل. متابعة؟",
  archive:"أرشفة العميل",unarchive:"إلغاء الأرشفة",archived:"مؤرشف",showArch:"عرض المؤرشف",
@@ -267,14 +267,14 @@ Object.assign(I.ar,{how3:"③ تابع ملاحظات فريق المراجعة 
  loginT:"دخول فريق المراجعة",badPw:"كلمة المرور غير صحيحة",locked:"محاولات كثيرة، حاول بعد 15 دقيقة",weak:"كلمة المرور قصيرة",mismatch:"كلمتا المرور غير متطابقتين",
  invalid:"الرابط غير صالح أو انتهت صلاحيته. تواصل مع فريق المراجعة.",
  online:"متصل",offline:"غير متصل",upd:"آخر تحديث",uploading:"جاري الرفع",
- tplAdmin:"نماذج الشركة (Word)",tplAdminH:"ارفع النماذج مرة واحدة وستظهر لكل العملاء تلقائياً في البنود المرتبطة بها. يمكنك اختيار التسعة ملفات مرة واحدة وسيتم ربطها حسب رقمها (01–09).",
- upAll:"⬆ رفع النماذج",uploaded:"مرفوع",missing:"غير مرفوع",replace:"استبدال",
+ tplAdmin:"نماذج الشركة (Word)",tplAdminH:"النماذج الأساسية جاهزة ومتاحة لكل العملاء تلقائياً. لو عدّلت نموذجاً ارفعه هنا ليحل محل النسخة الأساسية (يُربط حسب رقمه 01–14).",
+ upAll:"⬆ رفع نسخ معدّلة",uploaded:"نسخة معدّلة",missing:"النسخة الأساسية",replace:"استبدال",
  changePw:"تغيير كلمة المرور",oldPw:"الحالية",newPw:"الجديدة",
  noEng:"لا يوجد عملاء بعد. ابدأ بإضافة أول عميل.",pend:"بانتظار مراجعتك",
  createEng:"إنشاء البوابة",openDriveF:"فتح في Drive",errGen:"حدث خطأ، حاول مرة أخرى",
  linkHint:"أرسل هذا الرابط للعميل. يفتحه من أي جهاز بدون تسجيل دخول، وكل ما يرفعه يظهر لك هنا مباشرة.",
  tooBig:"الملف أكبر من 40 ميجا",logout:"خروج"});
-Object.assign(I.en,{how3:"③ Follow the audit team's notes here",
+Object.assign(I.en,{view:"View",how3:"③ Follow the audit team's notes here",
  clients:"Clients",newEng:"➕ New client",back:"← All clients",openDrive:"📁 Drive folder",clientLink:"Client link",copy:"Copy",copied:"Copied",
  sendLink:"✉ Email the link to the client",sentOk:"Link emailed to the client",newLink:"🔄 Generate new link (disables old)",newLinkQ:"The current link will stop working. Continue?",
  archive:"Archive client",unarchive:"Unarchive",archived:"Archived",showArch:"Show archived",
@@ -283,8 +283,8 @@ Object.assign(I.en,{how3:"③ Follow the audit team's notes here",
  loginT:"Audit team sign-in",badPw:"Incorrect password",locked:"Too many attempts, try again in 15 minutes",weak:"Password too short",mismatch:"Passwords do not match",
  invalid:"This link is invalid or has expired. Please contact the audit team.",
  online:"Online",offline:"Offline",upd:"Updated",uploading:"Uploading",
- tplAdmin:"Company templates (Word)",tplAdminH:"Upload the templates once and they appear for every client on the linked items. You can select all nine files at once; they are matched by number (01–09).",
- upAll:"⬆ Upload templates",uploaded:"Uploaded",missing:"Missing",replace:"Replace",
+ tplAdmin:"Company templates (Word)",tplAdminH:"Upload the templates once and they appear for every client on the linked items. You can select all nine files at once; they are matched by number (01–14).",
+ upAll:"⬆ Upload custom versions",uploaded:"Custom version",missing:"Default version",replace:"Replace",
  changePw:"Change password",oldPw:"Current",newPw:"New",
  noEng:"No clients yet. Start by adding your first client.",pend:"Awaiting your review",
  createEng:"Create portal",openDriveF:"Open in Drive",errGen:"Something went wrong, please try again",
@@ -300,7 +300,12 @@ const TPL={
  as:{f:"06_Advance_to_Supplier.docx",ar:"مصادقة دفعات مقدمة لمورد",en:"Advance to supplier confirmation"},
  ac:{f:"07_Advance_from_Customer.docx",ar:"مصادقة دفعات مقدمة من عميل",en:"Advance from customer confirmation"},
  emp:{f:"08_Employee_Balances.docx",ar:"مصادقة ذمم موظف",en:"Employee balances confirmation"},
- legal:{f:"09_Legal_Counsel_Letter.docx",ar:"خطاب المستشار القانوني",en:"Legal counsel letter"}};
+ legal:{f:"09_Legal_Counsel_Letter.docx",ar:"خطاب المستشار القانوني",en:"Legal counsel letter"},
+ invq:{f:"10_Inventory_Count_Questionnaire.docx",ar:"استبيان جرد المخزون",en:"Inventory count questionnaire"},
+ cash:{f:"11_Cash_Count_Minutes.docx",ar:"محضر جرد الصندوق",en:"Cash count minutes"},
+ ppe:{f:"12_PPE_Count_Minutes.docx",ar:"محضر جرد الممتلكات والآلات والمعدات",en:"PP&E count minutes"},
+ div:{f:"13_Partners_Resolution_Profit_Distribution.docx",ar:"قرار الشركاء بتوزيع أرباح",en:"Partners' resolution to distribute profits"},
+ sup:{f:"14_Partners_Support_Letter_Accumulated_Losses.docx",ar:"خطاب دعم الشركاء للخسائر المتراكمة",en:"Partners' support letter for accumulated losses"}};
 
 /* ================= LIBRARY ================= */
 const AREAS=[
@@ -340,14 +345,14 @@ const LIB=[
 ["FA-03","Listing of additions during {Y} with invoices and supporting documents.","بيان الإضافات خلال عام {Y} مع الفواتير والمستندات المؤيدة."],
 ["FA-04","Listing of disposals, gain / loss computation and approvals.","بيان الاستبعادات واحتساب الربح / الخسارة والاعتمادات."],
 ["FA-05","Depreciation computation and useful lives policy.","احتساب الإهلاك وسياسة الأعمار الإنتاجية."],
-["FA-06","Fixed asset physical count sheets as at {YE}.","محاضر الجرد الفعلي للأصول الثابتة في {YE}."],
+["FA-06","PP&E physical count minutes as at {YE}, per the attached template.","محضر جرد الممتلكات والآلات والمعدات في {YE} وفق النموذج المرفق.","ppe"],
 ["FA-07","Title deeds and vehicle registrations for owned assets.","صكوك الملكية واستمارات المركبات للأصول المملوكة."],
 ["FA-08","Capital work in progress breakdown and completion status.","تفاصيل المشروعات تحت التنفيذ ونسب الإنجاز."],
 ["FA-09","Intangible assets register and amortisation computation.","سجل الأصول غير الملموسة واحتساب الإطفاء."],
 ["FA-10","Lease contracts and IFRS 16 computation (right-of-use assets and lease liabilities) with movement.","عقود الإيجار واحتساب المعيار الدولي 16 (أصول حق الاستخدام والتزامات الإيجار) مع الحركة."],
 ["FA-11","Impairment indicators assessment, if any.","دراسة مؤشرات الانخفاض في القيمة، إن وجدت."],
 ["INV-01","Inventory listing as at {YE} (item, quantity, unit cost, value) reconciled to the trial balance.","كشف المخزون في {YE} (الصنف – الكمية – تكلفة الوحدة – القيمة) مطابقاً مع الميزان."],
-["INV-02","Count instructions, count sheets and reconciliation of count differences.","تعليمات الجرد ومحاضر الجرد وتسوية فروقات الجرد."],
+["INV-02","Inventory count questionnaire (attached template), count instructions, count sheets and reconciliation of count differences.","استبيان جرد المخزون (النموذج المرفق) وتعليمات الجرد ومحاضر الجرد وتسوية فروقات الجرد.","invq"],
 ["INV-03","Inventory ageing and slow-moving / obsolete items analysis.","أعمار المخزون وتحليل الأصناف الراكدة / المتقادمة."],
 ["INV-04","Inventory provision computation and movement.","احتساب مخصص المخزون وحركته."],
 ["INV-05","Costing method and cost build-up for selected items.","طريقة التكلفة وتفاصيل تكلفة أصناف مختارة."],
@@ -367,7 +372,7 @@ const LIB=[
 ["CSH-01","List of all bank accounts, including accounts opened / closed during the year (on company letterhead).","قائمة بجميع الحسابات البنكية بما فيها المفتوحة / المغلقة خلال العام (على ورق الشركة)."],
 ["CSH-02","Bank statements for December {Y} and January {Y1}.","كشوف الحسابات البنكية لشهري ديسمبر {Y} ويناير {Y1}.",0,1],
 ["CSH-03","Bank reconciliations as at {YE} with supporting items.","مذكرات التسوية البنكية في {YE} مع مستندات البنود المعلقة.",0,1],
-["CSH-04","Cash count / petty cash certificate as at {YE}.","محضر جرد النقدية / شهادة العهد النقدية في {YE}."],
+["CSH-04","Cash count minutes as at {YE}, per the attached template, signed by the custodian.","محضر جرد الصندوق / العهد النقدية في {YE} وفق النموذج المرفق، موقّعاً من أمين العهدة.","cash"],
 ["CSH-05","Authorised bank signatories and delegation of authority.","المفوضون بالتوقيع البنكي وجدول الصلاحيات."],
 ["CSH-06","Deposit certificates, maturities and profit computation.","شهادات الودائع واستحقاقاتها واحتساب عوائدها."],
 ["CSH-07","Loan and facility agreements with repayment schedules.","اتفاقيات القروض والتسهيلات وجداول السداد."],
@@ -381,7 +386,8 @@ const LIB=[
 ["LIA-06","End-of-service benefits: employee data, actuarial report and provision movement.","مكافأة نهاية الخدمة: بيانات الموظفين وتقرير الخبير الاكتواري وحركة المخصص."],
 ["LIA-07","Leave and air-ticket provision computations.","احتساب مخصصات الإجازات وتذاكر السفر."],
 ["LIA-08","Contingent liabilities, commitments and legal cases listing.","كشف الالتزامات المحتملة والارتباطات والقضايا."],
-["LIA-09","Equity: capital documents, dividends and statutory reserve.","حقوق الملكية: مستندات رأس المال والتوزيعات والاحتياطي النظامي."],
+["LIA-09","Equity: capital documents, statutory reserve and partners' resolution for any profit distribution (attached template).","حقوق الملكية: مستندات رأس المال والاحتياطي النظامي وقرار الشركاء بتوزيع الأرباح إن وجد (النموذج المرفق).","div"],
+["LIA-10","Partners' support letter for accumulated losses, if any (attached template).","خطاب دعم الشركاء للخسائر المتراكمة، إن وجدت (النموذج المرفق).","sup"],
 ["TAX-01","Zakat / income tax return and certificate for {Y0}, and status of prior years.","إقرار وشهادة الزكاة / ضريبة الدخل لعام {Y0} وموقف السنوات السابقة."],
 ["TAX-02","Zakat / tax computation for {Y} and provision movement.","احتساب الزكاة / الضريبة لعام {Y} وحركة المخصص."],
 ["TAX-03","Assessments, objections and correspondence with ZATCA.","الربوط والاعتراضات والمراسلات مع هيئة الزكاة والضريبة والجمارك."],
@@ -409,6 +415,8 @@ const LIB=[
 ["IC-05","Internal audit reports issued during {Y}, if any.","تقارير المراجعة الداخلية الصادرة خلال عام {Y}، إن وجدت."]];
 
 
+const LIBTPL={};LIB.forEach(x=>{if(x[3])LIBTPL[x[0]]=x[3]});
+function tplOf(i){return (i&&(i["tpl"]||LIBTPL[i.code]))||""}
 /* ================= API ================= */
 function api(fn){const args=[].slice.call(arguments,1);busy(1);
   return new Promise((res,rej)=>{google.script.run.withSuccessHandler(r=>{busy(-1);let o;try{o=JSON.parse(r)}catch(e){rej(new Error("PARSE"));return}o.ok?res(o.d):rej(new Error(o.e))}).withFailureHandler(e=>{busy(-1);rej(e)})[fn].apply(null,args)})}
@@ -598,7 +606,7 @@ function vList(){
   return h;
 }
 function rowHtml(i){const u=unread(i.id),fc=filesOf(i.id).length,du=dueOf(i);
-  return `<div class="row" data-o="${i.id}"><span class="code">${i.code}</span><div><div class="t">${esc(itxt(i))}</div>${i.tpl?`<span class="tplmark">📄 ${T("tpl")}</span> `:""}${i.pr==="high"?`<span class="hi">● ${T("high")}</span>`:""}</div>
+  return `<div class="row" data-o="${i.id}"><span class="code">${i.code}</span><div><div class="t">${esc(itxt(i))}</div>${tplOf(i)?`<span class="tplmark">📄 ${T("tpl")}</span> `:""}${i.pr==="high"?`<span class="hi">● ${T("high")}</span>`:""}</div>
   <span class="c3">${stChip(i.st)}</span><span class="c4 due${isLate(i)?" late":""}">${du?fmtISO(du):"—"}</span><span class="c5 meta">${fc?`📎${fc}`:""}${u?`<span class="badge">💬${u}</span>`:""}</span></div>`}
 function bindList(){
   const q=$("#q");if(q){q.oninput=e=>{UI.q=e.target.value.trim().toLowerCase();const p=q.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(p,p)}}
@@ -618,31 +626,35 @@ function vHome(){
   return `<div class="card hero"><svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e0f2fe" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="#0284c7" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="24" font-weight="800" fill="#075985">${s.poc}%</text></svg>
   <div><h1>${T("hello")} ${esc(D.eng.contact||D.eng.client)}</h1><div class="mu">${T("heroT")} <b>${due?fmtISO(due):"—"}</b>${left!==null?` · <b style="color:${left<0?"var(--ret)":"var(--pd)"}">${Math.abs(left)} ${left<0?T("overdue"):T("daysLeft")}</b>`:""}</div>
   <div class="steps"><span class="step">${T("how1")}</span><span class="step">${T("how2")}</span><span class="step">${T("how3")}</span></div></div><div></div></div>`+kpiHtml(s)+
-  `<div class="two"><div class="card pad inbox"><h2 class="sec">📝 ${T("startTodo")} <span class="badge">${todo.length}</span></h2>${todo.length?todo.slice(0,10).map(i=>`<div class="it" data-o="${i.id}"><span class="code">${i.code}</span><div style="flex:1"><div>${esc(itxt(i))}</div><div class="sm">${stChip(i.st)} ${i.tpl?`<span class="tplmark">📄 ${T("tpl")}</span>`:""} <span class="due${isLate(i)?" late":""}">${fmtISO(dueOf(i))}</span></div></div></div>`).join(""):`<div class="empty">🎉 ${T("nothing")}</div>`}</div>
+  `<div class="two"><div class="card pad inbox"><h2 class="sec">📝 ${T("startTodo")} <span class="badge">${todo.length}</span></h2>${todo.length?todo.slice(0,10).map(i=>`<div class="it" data-o="${i.id}"><span class="code">${i.code}</span><div style="flex:1"><div>${esc(itxt(i))}</div><div class="sm">${stChip(i.st)} ${tplOf(i)?`<span class="tplmark">📄 ${T("tpl")}</span>`:""} <span class="due${isLate(i)?" late":""}">${fmtISO(dueOf(i))}</span></div></div></div>`).join(""):`<div class="empty">🎉 ${T("nothing")}</div>`}</div>
   <div class="grid"><div class="card pad"><h2 class="sec">📊 ${T("byArea")}</h2>${areaBars(L)}</div><div class="card pad feed"><h2 class="sec">🕘 ${T("feed")}</h2>${D.msgs.filter(m=>m.t!=="issue").slice(-6).reverse().map(feedRow).join("")||`<div class="empty">${T("nothing")}</div>`}</div></div></div>`;
 }
 BIND.home=()=>{bindKpi();bindOpen();document.querySelectorAll(".bar").forEach(b=>b.onclick=()=>{UI.area=b.dataset.a;UI.tab="todo";render()})};
 
 /* ================= TEMPLATES ================= */
 function vTpl(){
-  const used=itemsInc().filter(i=>i.tpl);let h="";
+  const used=itemsInc().filter(i=>tplOf(i));let h="";
   if(R==="aud"){h+=`<div class="card pad" style="margin-bottom:14px"><h2 class="sec">⚙️ ${T("tplAdmin")}</h2><div class="mu sm" style="margin-bottom:8px">${T("tplAdminH")}</div>
-    ${Object.entries(TPL).map(([k,t])=>`<div class="tplrow"><span>📘</span><span class="n"><b>${esc(t[LANG])}</b><br><span class="sm mu">${TPLS[k]?esc(TPLS[k]):t.f}</span></span>${TPLS[k]?`<span class="chip st-acc">${T("uploaded")}</span>`:`<span class="chip st-ret">${T("missing")}</span>`}<button class="lnk" data-tu="${k}">${TPLS[k]?T("replace"):"⬆"}</button></div>`).join("")}
+    ${Object.entries(TPL).map(([k,t])=>`<div class="tplrow"><span>📘</span><span class="n"><b>${esc(t[LANG])}</b><br><span class="sm mu">${TPLS[k]?esc(TPLS[k]):t.f}</span></span>${TPLS[k]?`<span class="chip st-acc">${T("uploaded")}</span>`:`<span class="chip st-req">${T("missing")}</span>`}<button class="lnk" data-tu="${k}">${TPLS[k]?T("replace"):"⬆"}</button></div>`).join("")}
     <div class="mrow"><button class="btn p" id="tAll">${T("upAll")}</button></div></div>`}
   h+=`<div class="card pad" style="margin-bottom:14px"><h2 class="sec">📄 ${T("tplLib")}</h2><div class="mu sm">${T("tplHint")}</div></div><div class="tcards">`+
-   Object.entries(TPL).filter(([k])=>TPLS[k]&&(R==="aud"||used.some(i=>i.tpl===k))).map(([k,t])=>{const its=used.filter(i=>i.tpl===k);
+   Object.entries(TPL).filter(([k])=>R==="aud"||used.some(i=>tplOf(i)===k)).map(([k,t])=>{const its=used.filter(i=>tplOf(i)===k);
    return `<div class="card tcard"><div class="ico">📘</div><b>${esc(t[LANG])}</b><div class="sm mu">${esc(t[LANG==="ar"?"en":"ar"])}</div>
-   <div class="sm">${its.map(i=>`<span class="code" style="cursor:pointer" data-o="${i.id}">${i.code}</span>`).join(" ")||"—"}</div><button class="btn s" data-t="${k}">⬇ ${T("dl")} (.docx)</button></div>`}).join("")+`</div>`;
+   <div class="sm">${its.map(i=>`<span class="code" style="cursor:pointer" data-o="${i.id}">${i.code}</span>`).join(" ")||"—"}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn s" data-t="${k}">⬇ ${T("dl")} (.docx)</button><a class="btn o" target="_blank" rel="noopener" href="${tplView(k)}">👁 ${T("view")}</a></div></div>`}).join("")+`</div>`;
   return h;
 }
 BIND.tpl=()=>{bindOpen();document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>dlTpl(b.dataset.t));
   document.querySelectorAll("[data-tu]").forEach(b=>b.onclick=()=>{$("#fTpl").dataset.key=b.dataset.tu;$("#fTpl").multiple=false;$("#fTpl").click()});
   $("#tAll")&&($("#tAll").onclick=()=>{$("#fTpl").dataset.key="";$("#fTpl").multiple=true;$("#fTpl").click()})};
 $("#fTpl").onchange=async e=>{const fs=[...e.target.files],key=e.target.dataset.key,keys=Object.keys(TPL);e.target.value="";let n=0;
-  for(const f of fs){let k=key;if(!k){const m=f.name.match(/^0?([1-9])/);k=m?keys[+m[1]-1]:null}if(!k)continue;
+  for(const f of fs){let k=key;if(!k){const m=f.name.match(/^(\d{1,2})/);k=m?keys[+m[1]-1]:null}if(!k)continue;
     try{toast(T("uploading")+" "+f.name);await api("apiTplPut",AUTH(),k,f.name,await readB64(f));n++}catch(err){toast(errMsg(err))}}
   TPLS=await api("apiTplList",AUTH());toast("✓ "+n);render()};
-async function dlTpl(k){try{const r=await api("apiTplGet",AUTH(),k);download(new Blob([b64ToBytes(r.b64)],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}),r.name||TPL[k].f)}catch(e){toast(errMsg(e))}}
+const TPL_BASE=new URL("templates/",location.href.split("?")[0].split("#")[0]).href;
+function tplStatic(k){return TPL_BASE+encodeURIComponent(TPL[k].f)}
+function tplView(k){return "https://docs.google.com/viewer?url="+encodeURIComponent(tplStatic(k))}
+function dlStatic(k){const a=document.createElement("a");a.href=tplStatic(k);a.download=TPL[k].f;a.target="_self";document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500)}
+async function dlTpl(k){if(!TPLS[k]){dlStatic(k);return}try{const r=await api("apiTplGet",AUTH(),k);download(new Blob([b64ToBytes(r.b64)],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}),r.name||TPL[k].f)}catch(e){dlStatic(k)}}
 
 /* ================= CHAT ================= */
 function chatHtml(key){
@@ -672,7 +684,7 @@ function vSetup(){
    <div class="card pad lib"><h2 class="sec">📋 ${T("setLib")}</h2><div class="mu sm" style="margin-bottom:10px">${T("setLibH")}</div>`;
   AREAS.forEach(a=>{const its=D.items.filter(i=>i.area===a[0]);if(!its.length)return;
     h+=`<div style="margin:14px 0 4px;font-weight:800;color:var(--pd);display:flex;gap:8px;align-items:center">${a[3]} ${esc(LANG==="ar"?a[1]:a[2])} <label class="sm mu" style="font-weight:400"><input type="checkbox" data-aa="${a[0]}" ${its.every(i=>i.inc)?"checked":""}> ${T("all")}</label></div>`;
-    its.forEach(i=>{h+=`<div class="lr${i.inc?"":" off"}" data-id="${i.id}"><input type="checkbox" data-k="inc" ${i.inc?"checked":""}><span class="code">${i.code}</span><span>${esc(itxt(i))} ${i.tpl?`<span class="tplmark">📄</span>`:""} ${i.st!=="req"?stChip(i.st):""}</span>
+    its.forEach(i=>{h+=`<div class="lr${i.inc?"":" off"}" data-id="${i.id}"><input type="checkbox" data-k="inc" ${i.inc?"checked":""}><span class="code">${i.code}</span><span>${esc(itxt(i))} ${tplOf(i)?`<span class="tplmark">📄</span>`:""} ${i.st!=="req"?stChip(i.st):""}</span>
      <select data-k="pr"><option value="normal"${i.pr==="normal"?" selected":""}>${T("normal")}</option><option value="high"${i.pr==="high"?" selected":""}>${T("high")}</option></select>
      <input type="date" data-k="due" value="${i.due||""}" title="${T("due")}">${i.custom&&i.st==="req"?`<button class="lnk d" data-del="${i.id}">✕</button>`:"<span></span>"}</div>`})});
   h+=`<div class="blk" style="margin-top:16px"><h4>${T("addItem")}</h4><div class="fgrid"><div class="fld"><label>${T("area")}</label><select id="na">${AREAS.map(a=>`<option value="${a[0]}">${a[3]} ${esc(LANG==="ar"?a[1]:a[2])}</option>`).join("")}</select></div>
@@ -706,7 +718,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#modal").clas
 function renderDrawer(){
   const it=D.items.find(i=>i.id===UI.open);if(!it||(R==="cli"&&!it.inc)){UI.open=null;$("#ov").classList.remove("show");$("#drawer").classList.remove("show");return}
   const keepCt=$("#drawer #ct")?$("#drawer #ct").value:"",foc=document.activeElement&&document.activeElement.id==="ct";
-  const fs=filesOf(it.id),locked=it.st==="acc"||it.st==="na",t=it.tpl&&TPL[it.tpl]&&TPLS[it.tpl]?TPL[it.tpl]:null;
+  const fs=filesOf(it.id),locked=it.st==="acc"||it.st==="na",t=tplOf(it)&&TPL[tplOf(it)]?TPL[tplOf(it)]:null;
   let acts="";
   if(R==="cli"){if(it.st==="req"||it.st==="ret")acts=`<button class="btn p" id="aSub">${T("submit")}</button><button class="btn o" id="aNa">${T("naBtn")}</button>`}
   else{if(it.st==="sub")acts=`<button class="btn g" id="aAcc">${T("accept")}</button><button class="btn r" id="aRet">${T("ret_")}</button>`;
@@ -715,13 +727,13 @@ function renderDrawer(){
   $("#drawer").innerHTML=`<div class="dh"><button class="x" id="dx">✕</button><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="code">${it.code}</span>${stChip(it.st)}${it.pr==="high"?`<span class="hi">● ${T("high")}</span>`:""}<span class="sm mu">${aIcon(it.area)} ${esc(aName(it.area))}</span></div>
    <h3>${esc(itxt(it))}</h3><div class="sm mu">${esc(itxt(it,LANG==="ar"?"en":"ar"))}</div><div class="sm" style="margin-top:6px">📅 ${T("due")}: <b class="due${isLate(it)?" late":""}">${fmtISO(dueOf(it))}</b></div></div>
    <div class="db">
-   ${t?`<div class="blk tplbox"><h4>📄 ${T("tplH")}</h4><div class="file"><span class="ic">📘</span><span class="n"><b>${esc(t[LANG])}</b><br><span class="sm mu">${esc(TPLS[it.tpl])}</span></span><button class="btn s" id="dTpl">⬇ ${T("dl")}</button></div><div class="sm mu">${T("tplHint")}</div></div>`:""}
+   ${t?`<div class="blk tplbox"><h4>📄 ${T("tplH")}</h4><div class="file"><span class="ic">📘</span><span class="n"><b>${esc(t[LANG])}</b><br><span class="sm mu">${esc(TPLS[tplOf(it)]||t.f)}</span></span><button class="btn s" id="dTpl">⬇ ${T("dl")}</button><a class="btn o" target="_blank" rel="noopener" href="${tplView(tplOf(it))}">👁 ${T("view")}</a></div><div class="sm mu">${T("tplHint")}</div></div>`:""}
    <div class="blk"><h4>📎 ${T("attH")} (${fs.length})</h4>${fs.length?fs.map(f=>`<div class="file"><span class="ic">${fileIcon(f.name)}</span><span class="n">${esc(f.name)}<br><span class="sm mu">${kb(f.size)} · ${f.by==="aud"?T("byAud"):T("byCli")} · ${fmtTs(f.at)}</span></span><button class="lnk" data-fd="${f.id}" title="${T("dl")}">⬇</button>${R==="aud"&&f.driveId?`<a class="lnk" target="_blank" href="https://drive.google.com/file/d/${encodeURIComponent(f.driveId)}/view" title="${T("openDriveF")}">↗</a>`:""}${(f.by===R||R==="aud")&&!locked?`<button class="lnk d" data-fx="${f.id}">✕</button>`:""}</div>`).join(""):`<div class="sm mu">${T("noFiles")}</div>`}
    ${!locked?`<div class="drop" id="drop">${T("drop")}</div>`:""}</div>
    <div class="blk"><h4>💬 ${T("chatH")}</h4>${chatHtml(it.id)}</div></div>
    ${acts?`<div class="df">${acts}</div>`:""}`;
   $("#dx").onclick=closeDrawer;
-  t&&($("#dTpl").onclick=()=>dlTpl(it.tpl));
+  t&&($("#dTpl").onclick=()=>dlTpl(tplOf(it)));
   document.querySelectorAll("[data-fd]").forEach(b=>b.onclick=async()=>{try{const r=await api("apiDownload",AUTH(),D.id,b.dataset.fd);download(new Blob([b64ToBytes(r.b64)],{type:r.mime||"application/octet-stream"}),r.name)}catch(e){toast(errMsg(e))}});
   document.querySelectorAll("[data-fx]").forEach(b=>b.onclick=()=>confirmBox(T("delQ"),async()=>{try{await api("apiDelFile",AUTH(),D.id,b.dataset.fx);await refresh(true)}catch(e){toast(errMsg(e))}}));
   const dr=$("#drop");if(dr){dr.onclick=()=>{$("#fUp").dataset.item=it.id;$("#fUp").click()};
@@ -824,7 +836,7 @@ function buildXlsx(){
    [H(rtl?"الكود":"Code"),H(T("area")),H(rtl?"المتطلب":"Requirement"),H(T("prio")),H(T("due")),H(rtl?"الحالة":"Status"),H(T("files")),H(rtl?"آخر ملاحظة":"Last note"),H(T("lastUpd"))]];
   AREAS.forEach(a=>{const its=L.filter(i=>i.area===a[0]);if(!its.length)return;
     r2.push([{v:(rtl?a[1]:a[2]),s:10},{v:"",s:10},{v:"",s:10},{v:"",s:10},{v:"",s:10},{v:"",s:10},{v:"",s:10},{v:"",s:10},{v:"",s:10}]);
-    its.forEach(i=>{const lm=msgsOf(i.id).filter(m=>m.txt).slice(-1)[0];r2.push([N(i.code),C(rtl?a[1]:a[2]),C(itxt(i,l)+(i.tpl?`  [${TPL[i.tpl][l]}]`:"")),N(T(i.pr==="high"?"high":"normal")),{v:fmtISO(dueOf(i),l)+(isLate(i)?(rtl?" (متأخر)":" (overdue)"):""),s:isLate(i)?7:12},{v:T(i.st),s:STY[i.st]},N(filesOf(i.id).length),C(lm?((lm.by==="aud"?T("auditor"):T("client"))+": "+lm.txt):""),N(i.upd>1?fmtTs(i.upd,l):"")])})});
+    its.forEach(i=>{const lm=msgsOf(i.id).filter(m=>m.txt).slice(-1)[0];r2.push([N(i.code),C(rtl?a[1]:a[2]),C(itxt(i,l)+(tplOf(i)?`  [${TPL[tplOf(i)][l]}]`:"")),N(T(i.pr==="high"?"high":"normal")),{v:fmtISO(dueOf(i),l)+(isLate(i)?(rtl?" (متأخر)":" (overdue)"):""),s:isLate(i)?7:12},{v:T(i.st),s:STY[i.st]},N(filesOf(i.id).length),C(lm?((lm.by==="aud"?T("auditor"):T("client"))+": "+lm.txt):""),N(i.upd>1?fmtTs(i.upd,l):"")])})});
   r2.push([],[{v:cr,s:14}]);
   // Sheet 3 messages
   const r3=[[H(rtl?"التاريخ":"Date"),H(rtl?"الكود":"Code"),H(rtl?"من":"From"),H(rtl?"النوع":"Type"),H(rtl?"الرسالة":"Message")]];
